@@ -3,19 +3,24 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Strategické body ČR — mapa krytů, základen AČR, letišť, D1 a energetiky</title>
-  <meta name="description" content="Přehledná interaktivní mapa České republiky: kryty civilní ochrany podle krajů (HZS ČR), vojenské základny a újezdy AČR, letiště, 10 základen LZS, dálnice D1, jaderné elektrárny, rozvodny ČEPS 400 kV, ropovody, plynovody a strategické body u sousedů." />
+  <title>Strategické body ČR — mapa krytů, AČR a energetiky</title>
+  <meta name="description" content="Interaktivní mapa ČR: kryty civilní ochrany podle krajů (HZS), základny AČR, letiště, LZS, D1, elektrárny, ČEPS, ropovody a plynovody." />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
   <link rel="canonical" href="https://romanzdk.github.io/strategicke-body-cr/" />
-  <meta property="og:title" content="Strategické body ČR — interaktivní mapa krytů, armády a infrastruktury" />
-  <meta property="og:description" content="Kde jsou v Česku stálé kryty civilní ochrany, vojenské základny AČR, letiště, heliporty LZS, dálnice D1, elektrárny, rozvodny ČEPS, ropovody, plynovody a klíčové body u hranic." />
+  <meta property="og:title" content="Strategické body ČR — mapa krytů, AČR a energetiky" />
+  <meta property="og:description" content="Interaktivní mapa ČR: kryty civilní ochrany podle krajů (HZS), základny AČR, letiště, LZS, D1, elektrárny, ČEPS, ropovody a plynovody." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://romanzdk.github.io/strategicke-body-cr/" />
+  <meta property="og:image" content="https://romanzdk.github.io/strategicke-body-cr/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Interaktivní mapa strategických bodů České republiky a krytů civilní ochrany" />
   <meta property="og:locale" content="cs_CZ" />
   <meta property="og:site_name" content="Strategické body ČR" />
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Strategické body ČR — mapa krytů, základen AČR a energetiky" />
-  <meta name="twitter:description" content="Přehledná mapa veřejně známých strategických bodů a krytů civilní ochrany v ČR s vyhledáváním podle města nebo vlastní polohy." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Strategické body ČR — mapa krytů, AČR a energetiky" />
+  <meta name="twitter:description" content="Přehledná mapa krytů civilní ochrany, základen AČR, letišť, LZS, D1 a energetiky ČR." />
+  <meta name="twitter:image" content="https://romanzdk.github.io/strategicke-body-cr/og-image.png" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <script type="application/ld+json">
   {
@@ -153,6 +158,10 @@
 
     a { color: var(--grid); text-decoration: none; }
     a:hover { text-decoration: underline; }
+    :focus-visible {
+      outline: 2px solid var(--grid);
+      outline-offset: 2px;
+    }
 
     /* Unified single-width page container */
     .page {
@@ -451,9 +460,9 @@
       z-index: 6;
     }
     .zoom-btn {
-      width: 30px;
-      height: 30px;
-      border-radius: 6px;
+      width: 36px;
+      height: 36px;
+      border-radius: 7px;
       border: 1px solid var(--border-strong);
       background: color-mix(in srgb, var(--surface) 92%, transparent);
       color: var(--ink);
@@ -866,7 +875,7 @@
         scrollbar-width: none;
       }
       .presets::-webkit-scrollbar, .filters::-webkit-scrollbar { display: none; }
-      .preset-btn, .pill { flex-shrink: 0; }
+      .preset-btn, .pill { flex-shrink: 0; min-height: 36px; }
       .map-card { padding: 8px; }
       .zoom-controls { top: 6px; right: 6px; }
       .bar-cell { display: none; }
@@ -1490,9 +1499,15 @@
       path.setAttribute("d", k.d);
       path.setAttribute("class", `kraj tier-${k.tier}`);
       path.dataset.kraj = k.name;
+      path.setAttribute("tabindex", "0");
+      path.setAttribute("role", "button");
+      path.setAttribute("aria-label", `${k.name}: ${k.total} stálých krytů`);
       path.addEventListener("click", e => {
         e.stopPropagation();
         selectKraj(k.name);
+      });
+      path.addEventListener("keydown", e => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); selectKraj(k.name); }
       });
       krajeLayer.appendChild(path);
     }
@@ -1586,6 +1601,9 @@
     for (const p of DATA.points) {
       const g = document.createElementNS(SVG_NS, "g");
       g.setAttribute("class", "marker-g");
+      g.setAttribute("tabindex", "0");
+      g.setAttribute("role", "button");
+      g.setAttribute("aria-label", p.name);
       g.dataset.id = p.id;
       g.dataset.cat = p.cat;
 
@@ -1661,6 +1679,9 @@
       g.addEventListener("mouseleave", hideTooltip);
       g.addEventListener("mouseenter", () => { if (!selectedId && !selectedKraj) showDetail(p.name, p.cat, p.detail, p.sub); });
       g.addEventListener("click", e => { e.stopPropagation(); selectItem(p); });
+      g.addEventListener("keydown", e => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); selectItem(p); }
+      });
       markersLayer.appendChild(g);
     }
 

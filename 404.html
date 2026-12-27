@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Stránka nenalezena (404) — Strategické body ČR</title>
+  <meta name="robots" content="noindex" />
+  <link rel="icon" type="image/svg+xml" href="/strategicke-body-cr/favicon.svg" />
+  <style>
+    :root {
+      --bg: #f6f7f5;
+      --surface: #ffffff;
+      --ink: #141a1f;
+      --muted: #52606b;
+      --border: #d8dfe3;
+      --accent: #1d5fa8;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f1418;
+        --surface: #171e24;
+        --ink: #edf1f4;
+        --muted: #9aa7b2;
+        --border: #2a353e;
+        --accent: #569cf2;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    main {
+      max-width: 440px;
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px 24px;
+      text-align: center;
+    }
+    h1 { margin: 0 0 8px; font-size: 1.5rem; }
+    p { margin: 0 0 20px; color: var(--muted); font-size: 0.94rem; line-height: 1.5; }
+    a {
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    a:hover { opacity: 0.9; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Stránka nenalezena (404)</h1>
+    <p>Tahle adresa na mapě Strategických bodů ČR neexistuje. Vraťte se zpět na hlavní interaktivní mapu.</p>
+    <a href="/strategicke-body-cr/">Zpět na mapu ČR</a>
+  </main>
+</body>
+</html>
