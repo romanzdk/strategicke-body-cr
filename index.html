@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Strategické body ČR — mapa krytů, základen a energetiky</title>
+  <meta name="description" content="Přehledná interaktivní mapa České republiky: kryty civilní ochrany podle krajů (HZS ČR), vojenské základny a újezdy AČR, jaderné elektrárny, rafinerie, rozvodny ČEPS 400 kV a ropovody." />
+  <meta property="og:title" content="Strategické body ČR — interaktivní mapa" />
+  <meta property="og:description" content="Kryty civilní ochrany podle krajů, vojenské základny a újezdy AČR, elektrárny, rafinerie, rozvodny ČEPS 400 kV a ropovody IKL a Družba." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <style>
+    :root {
+      --bg: #f6f7f5;
+      --surface: #ffffff;
+      --surface-2: #eef1ed;
+      --ink: #141a1f;
+      --muted: #52606b;
+      --border: #d8dfe3;
+      --border-strong: #b4c0c7;
+      --shelter: #1f7a4c;
+      --military: #c4312c;
+      --infra: #c27803;
+      --grid: #1d5fa8;
+      --druzba: #7c3aed;
+      --radius: 10px;
+      --font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f1418;
+        --surface: #171e24;
+        --surface-2: #202a32;
+        --ink: #edf1f4;
+        --muted: #9aa7b2;
+        --border: #2a353e;
+        --border-strong: #42515e;
+        --shelter: #34b371;
+        --military: #ef5350;
+        --infra: #f0a528;
+        --grid: #569cf2;
+        --druzba: #a78bfa;
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--grid); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .page {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 20px 18px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+    .brand p {
+      margin: 4px 0 0;
+      font-size: 0.92rem;
+      color: var(--muted);
+      max-width: 62ch;
+    }
+    .search-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 0 1 320px;
+      width: 100%;
+    }
+    .search-input {
+      width: 100%;
+      padding: 8px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.9rem;
+    }
+    .search-input:focus {
+      outline: 2px solid var(--grid);
+      outline-offset: 1px;
+    }
+    .btn-ghost {
+      padding: 8px 11px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.85rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-ghost:hover { border-color: var(--border-strong); background: var(--surface-2); }
+
+    /* Controls bar */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 14px;
+    }
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .preset-btn {
+      padding: 5px 11px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .preset-btn:hover { background: var(--surface-2); }
+    .preset-btn.active {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      user-select: none;
+      transition: opacity 0.12s, border-color 0.12s;
+    }
+    .pill:hover { border-color: var(--border-strong); }
+    .pill[aria-pressed="false"] { opacity: 0.4; }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .dot-shelter { background: var(--shelter); border-radius: 2px; }
+    .dot-military { background: var(--military); border-radius: 50%; }
+    .dot-ujezd { background: color-mix(in srgb, var(--military) 25%, transparent); border: 1.5px dashed var(--military); border-radius: 50%; }
+    .dot-infra { background: var(--infra); transform: rotate(45deg); width: 8px; height: 8px; }
+    .dot-grid { background: var(--grid); border-radius: 2px; }
+    .dot-choro { background: linear-gradient(90deg, rgba(31,122,76,0.12), rgba(31,122,76,0.6)); border: 1px solid var(--shelter); border-radius: 2px; }
+
+    /* Main workspace: Map + Side inspector */
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 330px;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 960px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .map-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+    }
+    svg.cz-map {
+      width: 100%;
+      height: auto;
+      display: block;
+      overflow: visible;
+    }
+
+    .kraj {
+      fill: var(--surface-2);
+      stroke: var(--border-strong);
+      stroke-width: 1.1;
+      stroke-linejoin: round;
+      cursor: pointer;
+      transition: fill 0.15s, stroke 0.15s;
+    }
+    .choro-on .kraj.tier-0 { fill: rgba(196, 49, 44, 0.13); }
+    .choro-on .kraj.tier-1 { fill: rgba(194, 120, 3, 0.13); }
+    .choro-on .kraj.tier-2 { fill: rgba(31, 122, 76, 0.14); }
+    .choro-on .kraj.tier-3 { fill: rgba(31, 122, 76, 0.27); }
+    .choro-on .kraj.tier-4 { fill: rgba(31, 122, 76, 0.50); }
+    .kraj:hover, .kraj.selected {
+      stroke: var(--ink);
+      stroke-width: 1.9;
+    }
+
+    .layer-off { display: none; }
+    .labels-off .marker-label,
+    .labels-off .ujezd-label,
+    .labels-off .pipe-label { display: none; }
+
+    .ujezd-shape {
+      fill: color-mix(in srgb, var(--military) 18%, transparent);
+      stroke: var(--military);
+      stroke-width: 1.4;
+      stroke-dasharray: 4 2.5;
+      cursor: pointer;
+    }
+    .ujezd-g.dim { opacity: 0.14; }
+    .ujezd-label {
+      font-size: 9.5px;
+      font-style: italic;
+      font-weight: 600;
+      fill: var(--military);
+      paint-order: stroke;
+      stroke: var(--surface);
+      stroke-width: 3px;
+      pointer-events: none;
+    }
+
+    .pipe-line {
+      fill: none;
+      stroke-width: 2.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      cursor: pointer;
+      opacity: 0.85;
+    }
+    .pipe-g.dim { opacity: 0.16; }
+    .pipe-ikl { stroke: var(--grid); stroke-dasharray: 7 4; }
+    .pipe-druzba { stroke: var(--druzba); stroke-dasharray: 3 4; }
+    .pipe-label {
+      font-size: 9.5px;
+      font-weight: 700;
+      fill: var(--grid);
+      paint-order: stroke;
+      stroke: var(--surface);
+      stroke-width: 3px;
+      pointer-events: none;
+    }
+    .pipe-label.pipe-druzba-lbl { fill: var(--druzba); }
+
+    .marker-g { cursor: pointer; transition: opacity 0.12s; }
+    .marker-g.dim { opacity: 0.14; }
+    .marker-shape {
+      stroke: var(--surface);
+      stroke-width: 1.7;
+    }
+    .marker-g:hover .marker-shape,
+    .marker-g.active .marker-shape {
+      stroke: var(--ink);
+      stroke-width: 2.5;
+    }
+    .marker-ring {
+      fill: none;
+      stroke: var(--ink);
+      stroke-width: 1.6;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .marker-g.active .marker-ring { opacity: 0.75; }
+
+    .marker-label {
+      font-size: 10.5px;
+      font-weight: 600;
+      fill: var(--ink);
+      paint-order: stroke;
+      stroke: var(--surface);
+      stroke-width: 3.4px;
+      stroke-linejoin: round;
+      pointer-events: none;
+    }
+    .marker-label.minor { font-size: 9.5px; font-weight: 500; opacity: 0.9; }
+
+    .cat-shelter { fill: var(--shelter); }
+    .cat-military { fill: var(--military); }
+    .cat-infra { fill: var(--infra); }
+    .cat-grid { fill: var(--grid); }
+
+    .map-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 14px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .choro-legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 12px;
+    }
+    .sw {
+      display: inline-block;
+      width: 11px;
+      height: 11px;
+      border-radius: 2px;
+      vertical-align: -2px;
+      margin-right: 4px;
+      border: 1px solid var(--border-strong);
+    }
+    .label-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      user-select: none;
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    /* Inspector + List */
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .detail-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+    }
+    .detail-meta {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    .detail-title {
+      margin: 0 0 6px;
+      font-size: 1rem;
+      line-height: 1.3;
+    }
+    .detail-text {
+      margin: 0;
+      font-size: 0.87rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .list-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .list-head {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.82rem;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+    }
+    .item-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      max-height: 360px;
+      overflow-y: auto;
+    }
+    .item-btn {
+      width: 100%;
+      text-align: left;
+      padding: 8px 14px;
+      border: 0;
+      border-bottom: 1px solid var(--border);
+      background: transparent;
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.84rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .item-btn:last-child { border-bottom: 0; }
+    .item-btn:hover { background: var(--surface-2); }
+    .item-btn.active { background: var(--surface-2); font-weight: 600; }
+    .item-sub {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    /* Reference sections below */
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .bottom-grid { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+    }
+    .panel h2 {
+      margin: 0 0 4px;
+      font-size: 1.02rem;
+    }
+    .panel-sub {
+      margin: 0 0 12px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .table-scroll { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+    th, td {
+      padding: 6px 8px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    th {
+      font-size: 0.76rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    td.num, th.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    tbody tr { cursor: pointer; }
+    tbody tr:hover { background: var(--surface-2); }
+    tbody tr.active { background: var(--surface-2); }
+    .bar-cell { width: 105px; }
+    .bar-track {
+      width: 100%;
+      height: 7px;
+      border-radius: 4px;
+      background: var(--surface-2);
+      overflow: hidden;
+    }
+    .bar-fill { height: 100%; border-radius: 4px; }
+    .tier-bar-0 { background: var(--military); }
+    .tier-bar-1 { background: var(--infra); }
+    .tier-bar-2 { background: var(--shelter); opacity: 0.6; }
+    .tier-bar-3 { background: var(--shelter); opacity: 0.85; }
+    .tier-bar-4 { background: var(--shelter); }
+
+    .info-block {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .info-block p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    .info-block strong { color: var(--ink); }
+    .link-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.86rem;
+    }
+    .link-list li {
+      padding-left: 12px;
+      border-left: 2px solid var(--border-strong);
+    }
+    .link-list span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .site-foot {
+      font-size: 0.78rem;
+      color: var(--muted);
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div class="brand">
+        <h1>Strategické body ČR</h1>
+        <p>Orientační mapa krytů civilní ochrany, vojenských základen AČR, újezdů, klíčových elektráren, rozvoden ČEPS 400 kV a ropovodů.</p>
+      </div>
+      <div class="search-wrap">
+        <input id="search-input" class="search-input" type="search" placeholder="Hledat město, základnu, kraj…" aria-label="Hledat na mapě" />
+        <button id="reset-btn" class="btn-ghost" type="button">Reset</button>
+      </div>
+    </header>
+
+    <section class="controls" aria-label="Ovládání vrstev">
+      <div class="presets" role="group" aria-label="Rychlé pohledy">
+        <button class="preset-btn active" data-preset="all" type="button">Vše</button>
+        <button class="preset-btn" data-preset="shelters" type="button">Jen kryty</button>
+        <button class="preset-btn" data-preset="army" type="button">Armáda</button>
+        <button class="preset-btn" data-preset="energy" type="button">Energetika a ropa</button>
+      </div>
+
+      <div class="filters" role="group" aria-label="Jednotlivé vrstvy">
+        <button class="pill" data-layer="choro" aria-pressed="true" type="button">
+          <span class="dot dot-choro"></span>Kryty podle krajů
+        </button>
+        <button class="pill" data-layer="shelter" aria-pressed="true" type="button">
+          <span class="dot dot-shelter"></span>Hlavní kryty
+        </button>
+        <button class="pill" data-layer="military" aria-pressed="true" type="button">
+          <span class="dot dot-military"></span>Základny AČR
+        </button>
+        <button class="pill" data-layer="ujezd" aria-pressed="true" type="button">
+          <span class="dot dot-ujezd"></span>Vojenské újezdy
+        </button>
+        <button class="pill" data-layer="infra" aria-pressed="true" type="button">
+          <span class="dot dot-infra"></span>Elektrárny / rafinerie
+        </button>
+        <button class="pill" data-layer="grid" aria-pressed="true" type="button">
+          <span class="dot dot-grid"></span>ČEPS 400 kV + ropovody
+        </button>
+      </div>
+    </section>
+
+    <main class="workspace">
+      <div class="map-card">
+        <svg id="cz-svg" class="cz-map choro-on" role="img" aria-label="Interaktivní mapa České republiky se strategickými body">
+          <g id="kraje-layer"></g>
+          <g id="ujezdy-layer"></g>
+          <g id="pipes-layer"></g>
+          <g id="markers-layer"></g>
+        </svg>
+        <div class="map-footer">
+          <div class="choro-legend">
+            <span><strong>Podbarvení krajů (stálé kryty):</strong></span>
+            <span><i class="sw" style="background:rgba(196,49,44,0.2)"></i>&lt;1 tis. míst</span>
+            <span><i class="sw" style="background:rgba(194,120,3,0.2)"></i>4–9 tis.</span>
+            <span><i class="sw" style="background:rgba(31,122,76,0.2)"></i>11–18 tis.</span>
+            <span><i class="sw" style="background:rgba(31,122,76,0.35)"></i>19–26 tis.</span>
+            <span><i class="sw" style="background:rgba(31,122,76,0.55)"></i>Praha (129 tis. + metro)</span>
+          </div>
+          <label class="label-toggle">
+            <input id="toggle-labels" type="checkbox" checked />
+            Popisky v mapě
+          </label>
+        </div>
+      </div>
+
+      <aside class="sidebar" aria-label="Detail a seznam bodů">
+        <div class="detail-card" id="detail-card">
+          <div class="detail-meta">
+            <span class="dot dot-shelter" id="detail-dot"></span>
+            <span id="detail-cat">Kryty a bunkry</span>
+          </div>
+          <h2 class="detail-title" id="detail-title">Praha – Metro (OSM) a 672 stálých krytů</h2>
+          <p class="detail-text" id="detail-text">Klikněte nebo najeďte na jakýkoli bod, kraj, újezd nebo ropovod v mapě. V celé ČR pokrývají stálé kryty jen ~3 % populace (s pražským metrem ~6 %).</p>
+        </div>
+
+        <div class="list-card">
+          <div class="list-head">
+            <span>Body ve výběru</span>
+            <span id="list-count">0</span>
+          </div>
+          <ul class="item-list" id="item-list"></ul>
+        </div>
+      </aside>
+    </main>
+
+    <section class="bottom-grid">
+      <div class="panel">
+        <h2>Stálé kryty civilní ochrany podle krajů (HZS ČR)</h2>
+        <p class="panel-sub">Celkem ČR: 1 557 stálých krytů (850 veřejných) · 313 576 míst (~3 % obyvatel). Kliknutím na řádek zvýrazníte kraj v mapě.</p>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Kraj</th>
+                <th class="num">Kryty</th>
+                <th class="num">Veřejné</th>
+                <th class="num">Kapacita (míst)</th>
+                <th>Poměr</th>
+              </tr>
+            </thead>
+            <tbody id="kraje-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel info-block">
+        <div>
+          <h2>Proč je stálých krytů v ČR tak málo?</h2>
+          <p>Po roce 1989 přestala ČR budovat nové stálé tlakově odolné úkryty a část starých byla zrušena. Stálé kryty dnes pojmou zhruba <strong>3 % obyvatel</strong> (s pražským metrem a Strahovským tunelem kolem 6 %, mimo Prahu ale většinou jen 1–3 %). Pro většinu populace stát počítá s <strong>improvizovaným ukrytím</strong> — sklepy, suterény, podzemními garážemi a vnitřními bezokenními místnostmi.</p>
+        </div>
+
+        <div>
+          <h2>Kde hledat nejbližší kryt a zdroje dat</h2>
+          <ul class="link-list">
+            <li>
+              <a href="https://bezpecnost.praha.eu/mapy/ukryti-a-sireny" target="_blank" rel="noopener">Bezpečnostní portál hl. m. Prahy</a>
+              <span>Oficiální mapa krytů, ochranného systému metra a sirén v Praze</span>
+            </li>
+            <li>
+              <a href="https://gis.plzen.eu/bezpecnemesto/" target="_blank" rel="noopener">Bezpečná Plzeň (GIS)</a>
+              <span>Veřejná vrstva stálých krytů civilní ochrany v Plzni</span>
+            </li>
+            <li>
+              <a href="https://kamseukryt.cz/" target="_blank" rel="noopener">Kam se ukrýt (data HZS ČR)</a>
+              <span>Přehled a statistiky evidovaných stálých úkrytů v krajích</span>
+            </li>
+            <li>
+              <a href="https://acr.mo.gov.cz/" target="_blank" rel="noopener">Armáda ČR</a> ·
+              <a href="https://www.ceps.cz/" target="_blank" rel="noopener">ČEPS</a> ·
+              <a href="https://www.mero.cz/" target="_blank" rel="noopener">MERO ČR</a>
+              <span>Veřejné informace o posádkách, přenosové soustavě 400 kV a ropovodech</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-foot">
+      Pouze veřejně dostupná data (HZS ČR, AČR, ČEPS, MERO ČR, ČEZ). Mapa slouží jako orientační přehled a neobsahuje utajované objekty ani kompletní seznam lokálních krytů.
+    </footer>
+  </div>
+
+  <script src="./data.js"></script>
+  <script>
+    const DATA = window.MAP_DATA;
+    const SVG_NS = "http://www.w3.org/2000/svg";
+    const CAT_LABEL = {
+      shelter: "Kryty a bunkry",
+      military: "Vojenská základna AČR",
+      ujezd: "Vojenský újezd AČR",
+      infra: "Elektrárna / rafinerie",
+      grid: "ČEPS 400 kV / ropovod",
+      kraj: "Statistika kraje (HZS ČR)"
+    };
+
+    const PRESETS = {
+      all: ["choro", "shelter", "military", "ujezd", "infra", "grid"],
+      shelters: ["choro", "shelter"],
+      army: ["military", "ujezd"],
+      energy: ["infra", "grid"]
+    };
+
+    const svg = document.getElementById("cz-svg");
+    svg.setAttribute("viewBox", `0 0 ${DATA.svg.w} ${DATA.svg.h}`);
+
+    const krajeLayer = document.getElementById("kraje-layer");
+    const ujezdyLayer = document.getElementById("ujezdy-layer");
+    const pipesLayer = document.getElementById("pipes-layer");
+    const markersLayer = document.getElementById("markers-layer");
+    const itemList = document.getElementById("item-list");
+    const listCount = document.getElementById("list-count");
+    const krajeTbody = document.getElementById("kraje-tbody");
+    const searchInput = document.getElementById("search-input");
+    const toggleLabels = document.getElementById("toggle-labels");
+
+    const detailTitle = document.getElementById("detail-title");
+    const detailCat = document.getElementById("detail-cat");
+    const detailText = document.getElementById("detail-text");
+    const detailDot = document.getElementById("detail-dot");
+
+    const activeLayers = new Set(PRESETS.all);
+    let selectedId = "kryt-praha";
+    let selectedKraj = null;
+    let query = "";
+
+    function norm(str) {
+      return (str || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    }
+
+    function showDetail(title, cat, text) {
+      detailTitle.textContent = title;
+      detailCat.textContent = CAT_LABEL[cat] || cat;
+      detailText.textContent = text;
+      detailDot.className = "dot dot-" + (cat === "kraj" ? "choro" : cat);
+    }
+
+    function selectKraj(name) {
+      selectedKraj = name;
+      selectedId = null;
+      const k = DATA.kraje.find(x => x.name === name);
+      if (k) {
+        const extra = k.extra ? ` (${k.extra})` : "";
+        showDetail(
+          k.name,
+          "kraj",
+          `Evidovaných stálých krytů: ${k.total} (z toho veřejných: ${k.public}), celková kapacita: ${k.cap.toLocaleString("cs-CZ")} míst${extra}. ${k.note}`
+        );
+      }
+      document.querySelectorAll(".kraj").forEach(el => {
+        el.classList.toggle("selected", el.dataset.kraj === name);
+      });
+      document.querySelectorAll("#kraje-tbody tr").forEach(tr => {
+        tr.classList.toggle("active", tr.dataset.kraj === name);
+      });
+      syncSelection();
+    }
+
+    function selectItem(item) {
+      selectedId = item.id;
+      selectedKraj = null;
+      document.querySelectorAll(".kraj.selected").forEach(el => el.classList.remove("selected"));
+      document.querySelectorAll("#kraje-tbody tr.active").forEach(tr => tr.classList.remove("active"));
+      showDetail(item.name, item.cat, item.detail);
+      syncSelection();
+    }
+
+    function syncSelection() {
+      document.querySelectorAll(".marker-g").forEach(el => {
+        el.classList.toggle("active", el.dataset.id === selectedId);
+      });
+      document.querySelectorAll(".item-btn").forEach(el => {
+        el.classList.toggle("active", el.dataset.id === selectedId);
+      });
+    }
+
+    // 1. Render Kraje polygons + table
+    const sortedKraje = [...DATA.kraje].sort((a, b) => b.cap - a.cap);
+    const maxCap = sortedKraje[0].cap;
+
+    for (const k of DATA.kraje) {
+      const path = document.createElementNS(SVG_NS, "path");
+      path.setAttribute("d", k.d);
+      path.setAttribute("class", `kraj tier-${k.tier}`);
+      path.dataset.kraj = k.name;
+      path.addEventListener("click", () => selectKraj(k.name));
+      krajeLayer.appendChild(path);
+    }
+
+    for (const k of sortedKraje) {
+      const tr = document.createElement("tr");
+      tr.dataset.kraj = k.name;
+      const pct = Math.max(2, Math.round((k.cap / maxCap) * 100));
+      const extraTag = k.name === "Hlavní město Praha" ? " (+ metro)" : "";
+      tr.innerHTML = `
+        <td><strong>${k.short}</strong></td>
+        <td class="num">${k.total}</td>
+        <td class="num">${k.public}</td>
+        <td class="num">${k.cap.toLocaleString("cs-CZ")}${extraTag}</td>
+        <td class="bar-cell"><div class="bar-track"><div class="bar-fill tier-bar-${k.tier}" style="width:${pct}%"></div></div></td>
+      `;
+      tr.addEventListener("click", () => {
+        selectKraj(k.name);
+        document.querySelector(".map-card").scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+      krajeTbody.appendChild(tr);
+    }
+
+    // 2. Render Ujezdy
+    for (const u of DATA.ujezdy) {
+      const g = document.createElementNS(SVG_NS, "g");
+      g.setAttribute("class", "ujezd-g");
+      g.dataset.id = u.id;
+
+      const ell = document.createElementNS(SVG_NS, "ellipse");
+      ell.setAttribute("cx", u.x);
+      ell.setAttribute("cy", u.y);
+      ell.setAttribute("rx", u.rx);
+      ell.setAttribute("ry", u.ry);
+      ell.setAttribute("transform", `rotate(${u.rot} ${u.x} ${u.y})`);
+      ell.setAttribute("class", "ujezd-shape");
+      g.appendChild(ell);
+
+      const lbl = document.createElementNS(SVG_NS, "text");
+      lbl.setAttribute("x", (u.x + u.dx).toFixed(1));
+      lbl.setAttribute("y", (u.y + u.dy).toFixed(1));
+      lbl.setAttribute("text-anchor", u.anchor);
+      lbl.setAttribute("class", "ujezd-label");
+      lbl.textContent = u.short;
+      g.appendChild(lbl);
+
+      g.addEventListener("mouseenter", () => showDetail(u.name, u.cat, u.detail));
+      g.addEventListener("click", () => selectItem(u));
+      ujezdyLayer.appendChild(g);
+    }
+
+    // 3. Render Pipelines
+    for (const pipe of DATA.pipes) {
+      const g = document.createElementNS(SVG_NS, "g");
+      g.setAttribute("class", "pipe-g");
+      g.dataset.id = pipe.id;
+
+      const pl = document.createElementNS(SVG_NS, "polyline");
+      pl.setAttribute("points", pipe.points);
+      pl.setAttribute("class", "pipe-line " + pipe.color_cls);
+      g.appendChild(pl);
+
+      const lbl = document.createElementNS(SVG_NS, "text");
+      lbl.setAttribute("x", pipe.lx);
+      lbl.setAttribute("y", pipe.ly);
+      lbl.setAttribute("text-anchor", "middle");
+      lbl.setAttribute("class", "pipe-label " + pipe.color_cls + "-lbl");
+      lbl.textContent = pipe.short;
+      g.appendChild(lbl);
+
+      g.addEventListener("mouseenter", () => showDetail(pipe.name, pipe.cat, pipe.detail));
+      g.addEventListener("click", () => selectItem(pipe));
+      pipesLayer.appendChild(g);
+    }
+
+    // 4. Render Markers
+    for (const p of DATA.points) {
+      const g = document.createElementNS(SVG_NS, "g");
+      g.setAttribute("class", "marker-g");
+      g.dataset.id = p.id;
+      g.dataset.cat = p.cat;
+
+      const r = p.major ? 6 : 4.7;
+      const ring = document.createElementNS(SVG_NS, "circle");
+      ring.setAttribute("cx", p.x.toFixed(1));
+      ring.setAttribute("cy", p.y.toFixed(1));
+      ring.setAttribute("r", (r + 4.5).toFixed(1));
+      ring.setAttribute("class", "marker-ring");
+      g.appendChild(ring);
+
+      let shape;
+      if (p.cat === "shelter" || p.cat === "grid") {
+        shape = document.createElementNS(SVG_NS, "rect");
+        shape.setAttribute("x", (p.x - r).toFixed(1));
+        shape.setAttribute("y", (p.y - r).toFixed(1));
+        shape.setAttribute("width", (r * 2).toFixed(1));
+        shape.setAttribute("height", (r * 2).toFixed(1));
+        shape.setAttribute("rx", p.cat === "shelter" ? "2" : "1");
+      } else if (p.cat === "military") {
+        shape = document.createElementNS(SVG_NS, "circle");
+        shape.setAttribute("cx", p.x.toFixed(1));
+        shape.setAttribute("cy", p.y.toFixed(1));
+        shape.setAttribute("r", r.toFixed(1));
+      } else {
+        const s = r + 1.2;
+        shape = document.createElementNS(SVG_NS, "polygon");
+        shape.setAttribute("points", `${p.x},${(p.y - s).toFixed(1)} ${(p.x + s).toFixed(1)},${p.y} ${p.x},${(p.y + s).toFixed(1)} ${(p.x - s).toFixed(1)},${p.y}`);
+      }
+      shape.setAttribute("class", "marker-shape cat-" + p.cat);
+      g.appendChild(shape);
+
+      const lbl = document.createElementNS(SVG_NS, "text");
+      lbl.setAttribute("x", (p.x + p.dx).toFixed(1));
+      lbl.setAttribute("y", (p.y + p.dy).toFixed(1));
+      lbl.setAttribute("text-anchor", p.anchor || "start");
+      lbl.setAttribute("class", "marker-label" + (p.major ? "" : " minor"));
+      lbl.textContent = p.short;
+      g.appendChild(lbl);
+
+      g.addEventListener("mouseenter", () => showDetail(p.name, p.cat, p.detail));
+      g.addEventListener("click", () => selectItem(p));
+      markersLayer.appendChild(g);
+    }
+
+    const ALL_ITEMS = [...DATA.points, ...DATA.ujezdy, ...DATA.pipes];
+
+    function matchesQuery(item) {
+      if (!query) return true;
+      const hay = norm(`${item.name} ${item.short} ${item.region || ""} ${item.detail}`);
+      return hay.includes(query);
+    }
+
+    function updateView() {
+      svg.classList.toggle("choro-on", activeLayers.has("choro"));
+      ujezdyLayer.classList.toggle("layer-off", !activeLayers.has("ujezd"));
+      pipesLayer.classList.toggle("layer-off", !activeLayers.has("grid"));
+
+      // Highlight/dim elements based on active layers + search query
+      document.querySelectorAll(".marker-g").forEach(el => {
+        const p = DATA.points.find(x => x.id === el.dataset.id);
+        const visible = activeLayers.has(p.cat);
+        el.style.display = visible ? "" : "none";
+        el.classList.toggle("dim", visible && !matchesQuery(p));
+      });
+      document.querySelectorAll(".ujezd-g").forEach(el => {
+        const u = DATA.ujezdy.find(x => x.id === el.dataset.id);
+        el.classList.toggle("dim", !matchesQuery(u));
+      });
+      document.querySelectorAll(".pipe-g").forEach(el => {
+        const pipe = DATA.pipes.find(x => x.id === el.dataset.id);
+        el.classList.toggle("dim", !matchesQuery(pipe));
+      });
+
+      // Highlight matching kraj if query matches a kraj name
+      if (query) {
+        const matchedKraj = DATA.kraje.find(k => norm(k.name).includes(query));
+        document.querySelectorAll(".kraj").forEach(el => {
+          el.classList.toggle("selected", matchedKraj && el.dataset.kraj === matchedKraj.name);
+        });
+      } else if (!selectedKraj) {
+        document.querySelectorAll(".kraj.selected").forEach(el => el.classList.remove("selected"));
+      }
+
+      // Render side list
+      const visibleItems = ALL_ITEMS.filter(item => activeLayers.has(item.cat) && matchesQuery(item));
+      listCount.textContent = visibleItems.length;
+      itemList.innerHTML = "";
+
+      if (visibleItems.length === 0) {
+        const li = document.createElement("li");
+        li.style.padding = "14px";
+        li.style.fontSize = "0.84rem";
+        li.style.color = "var(--muted)";
+        li.textContent = "Žádný bod neodpovídá filtru.";
+        itemList.appendChild(li);
+      } else {
+        for (const item of visibleItems) {
+          const li = document.createElement("li");
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "item-btn" + (item.id === selectedId ? " active" : "");
+          btn.dataset.id = item.id;
+          btn.innerHTML = `<span class="dot dot-${item.cat}"></span><span>${item.short}<span class="item-sub">${item.region || ""}</span></span>`;
+          btn.addEventListener("click", () => selectItem(item));
+          li.appendChild(btn);
+          itemList.appendChild(li);
+        }
+      }
+
+      syncSelection();
+    }
+
+    function syncControlButtons() {
+      document.querySelectorAll(".pill").forEach(btn => {
+        btn.setAttribute("aria-pressed", activeLayers.has(btn.dataset.layer) ? "true" : "false");
+      });
+      document.querySelectorAll(".preset-btn").forEach(btn => {
+        const p = PRESETS[btn.dataset.preset];
+        const exact = p.length === activeLayers.size && p.every(l => activeLayers.has(l));
+        btn.classList.toggle("active", exact);
+      });
+    }
+
+    document.querySelectorAll(".pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const l = btn.dataset.layer;
+        if (activeLayers.has(l)) activeLayers.delete(l);
+        else activeLayers.add(l);
+        syncControlButtons();
+        updateView();
+      });
+    });
+
+    document.querySelectorAll(".preset-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeLayers.clear();
+        for (const l of PRESETS[btn.dataset.preset]) activeLayers.add(l);
+        syncControlButtons();
+        updateView();
+      });
+    });
+
+    searchInput.addEventListener("input", () => {
+      query = norm(searchInput.value.trim());
+      updateView();
+    });
+
+    toggleLabels.addEventListener("change", () => {
+      svg.classList.toggle("labels-off", !toggleLabels.checked);
+    });
+
+    document.getElementById("reset-btn").addEventListener("click", () => {
+      searchInput.value = "";
+      query = "";
+      selectedKraj = null;
+      selectedId = "kryt-praha";
+      toggleLabels.checked = true;
+      svg.classList.remove("labels-off");
+      activeLayers.clear();
+      for (const l of PRESETS.all) activeLayers.add(l);
+      syncControlButtons();
+      selectItem(DATA.points[0]);
+      updateView();
+    });
+
+    syncControlButtons();
+    selectItem(DATA.points[0]);
+    updateView();
+  </script>
+</body>
+</html>
