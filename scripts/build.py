@@ -4,14 +4,14 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 
-LON_MIN, LON_MAX = 11.95, 19.00
-LAT_MIN, LAT_MAX = 48.45, 51.15
+LON_MIN, LON_MAX = 11.40, 19.55
+LAT_MIN, LAT_MAX = 47.92, 51.78
 COS_LAT = math.cos(math.radians(49.8))
 
-SVG_W = 920
-SVG_H = 540
-PAD_X = 28
-PAD_Y = 22
+SVG_W = 940
+SVG_H = 580
+PAD_X = 24
+PAD_Y = 20
 
 SPAN_X = (LON_MAX - LON_MIN) * COS_LAT
 SPAN_Y = LAT_MAX - LAT_MIN
@@ -1387,6 +1387,195 @@ POINTS = [
         "detail": "Základna LZS pro Liberecký kraj a horské zásahy v Krkonoších a Jizerských horách (DSA) + heliport Krajské nemocnice Liberec.",
         "major": False,
     },
+
+    # --- STRATEGICKÉ BODY U SOUSEDŮ KOLEM HRANIC (neighbors) ---
+    {
+        "id": "nb-grafenwohr",
+        "cat": "neighbors",
+        "sub": "nb-mil",
+        "name": "Grafenwöhr (DE) – výcviková základna US Army / NATO",
+        "short": "Grafenwöhr (NATO/DE)",
+        "region": "Německo (Bavorsko)",
+        "lat": 49.70,
+        "lon": 11.90,
+        "dx": 8,
+        "dy": -7,
+        "anchor": "start",
+        "detail": "Největší výcvikový komplex US Army a NATO v Evropě (~40 km od Rozvadova). Velitelství 7th Army Training Command.",
+        "major": True,
+    },
+    {
+        "id": "nb-waidhaus",
+        "cat": "neighbors",
+        "sub": "nb-infra",
+        "name": "Waidhaus (DE) – hraniční uzel plynu a elektřiny",
+        "short": "Waidhaus (plyn/DE)",
+        "region": "Německo (Bavorsko)",
+        "lat": 49.64,
+        "lon": 12.49,
+        "dx": -8,
+        "dy": 13,
+        "anchor": "end",
+        "detail": "Klíčová přeshraniční předávací stanice plynovodu Gazela a tranzitní sítě NET4GAS hned za Rozvadovem.",
+        "major": False,
+    },
+    {
+        "id": "nb-dresden",
+        "cat": "neighbors",
+        "sub": "nb-air",
+        "name": "Letiště Drážďany (DRS, DE)",
+        "short": "Drážďany (DRS/DE)",
+        "region": "Německo (Sasko)",
+        "lat": 51.13,
+        "lon": 13.77,
+        "dx": -9,
+        "dy": 4,
+        "anchor": "end",
+        "detail": "Mezinárodní letiště (dráha 2 850 m) a technologický uzel Saska (~35 km od Ústí nad Labem po D8).",
+        "major": False,
+    },
+    {
+        "id": "nb-boxberg",
+        "cat": "neighbors",
+        "sub": "nb-infra",
+        "name": "Elektrárna Boxberg (DE – Lužice)",
+        "short": "Boxberg (el./DE)",
+        "region": "Německo (Sasko)",
+        "lat": 51.41,
+        "lon": 14.56,
+        "dx": 8,
+        "dy": 4,
+        "anchor": "start",
+        "detail": "Jedna z největších německých hnědouhelných elektráren (~2 500 MW) zhruba 40 km severně od českých hranic.",
+        "major": False,
+    },
+    {
+        "id": "nb-turow",
+        "cat": "neighbors",
+        "sub": "nb-infra",
+        "name": "Elektrárna a důl Turów (PL)",
+        "short": "Turów (el./PL)",
+        "region": "Polsko (Dolní Slezsko)",
+        "lat": 50.94,
+        "lon": 14.91,
+        "dx": 8,
+        "dy": -6,
+        "anchor": "start",
+        "detail": "Velká hnědouhelná elektrárna (~1 900 MW) a povrchový důl pouhé 3 km od českých hranic u Hrádku nad Nisou.",
+        "major": True,
+    },
+    {
+        "id": "nb-zagan",
+        "cat": "neighbors",
+        "sub": "nb-mil",
+        "name": "Żagań / Świętoszów (PL) – obrněná základna NATO / US Army",
+        "short": "Żagań (NATO/PL)",
+        "region": "Polsko (Lubušsko)",
+        "lat": 51.61,
+        "lon": 15.32,
+        "dx": 9,
+        "dy": 4,
+        "anchor": "start",
+        "detail": "Hlavní tanková základna 11. polské obrněné divize a předsunuté posádky US Army (~65 km severně od Frýdlantu).",
+        "major": True,
+    },
+    {
+        "id": "nb-katowice",
+        "cat": "neighbors",
+        "sub": "nb-air",
+        "name": "Letiště Katowice-Pyrzowice (KTW, PL)",
+        "short": "Katowice (KTW/PL)",
+        "region": "Polsko (Slezsko)",
+        "lat": 50.47,
+        "lon": 19.08,
+        "dx": -9,
+        "dy": 4,
+        "anchor": "end",
+        "detail": "Velké mezinárodní a cargo letiště (dráha 3 200 m) v hornoslezské průmyslové pánvi (~70 km od Ostravy).",
+        "major": False,
+    },
+    {
+        "id": "nb-bohunice",
+        "cat": "neighbors",
+        "sub": "nb-infra",
+        "name": "JE Jaslovské Bohunice (SK)",
+        "short": "JE Bohunice (SK)",
+        "region": "Slovensko (Trnavský kraj)",
+        "lat": 48.49,
+        "lon": 17.68,
+        "dx": 9,
+        "dy": 4,
+        "anchor": "start",
+        "detail": "Jaderná elektrárna na západním Slovensku (~1 000 MW, 2 provozní bloky VVER-440), cca 50 km od hranic u Hodonína.",
+        "major": True,
+    },
+    {
+        "id": "nb-mochovce",
+        "cat": "neighbors",
+        "sub": "nb-infra",
+        "name": "JE Mochovce (SK)",
+        "short": "JE Mochovce (SK)",
+        "region": "Slovensko (Nitranský kraj)",
+        "lat": 48.26,
+        "lon": 18.45,
+        "dx": -9,
+        "dy": 4,
+        "anchor": "end",
+        "detail": "Největší slovenská jaderná elektrárna (4 bloky VVER-440, ~1 900 MW), cca 95 km od moravsko-slovenských hranic.",
+        "major": True,
+    },
+    {
+        "id": "nb-malacky",
+        "cat": "neighbors",
+        "sub": "nb-mil",
+        "name": "Letecká základna Malacky / Kuchyňa (SK)",
+        "short": "Malacky (letectvo/SK)",
+        "region": "Slovensko (Bratislavský kraj)",
+        "lat": 48.40,
+        "lon": 17.12,
+        "dx": -9,
+        "dy": -5,
+        "anchor": "end",
+        "detail": "Hlavní taktická a dopravní letecká základna Vzdušných sil SR a NATO (stíhačky F-16), jen ~25 km za Břeclaví.",
+        "major": True,
+    },
+    {
+        "id": "nb-bratislava",
+        "cat": "neighbors",
+        "sub": "nb-infra",
+        "name": "Rafinerie Slovnaft & Letiště Bratislava (SK)",
+        "short": "Bratislava / Slovnaft",
+        "region": "Slovensko (Bratislava)",
+        "lat": 48.13,
+        "lon": 17.18,
+        "dx": 9,
+        "dy": 4,
+        "anchor": "start",
+        "detail": "Klíčová středoevropská ropná rafinerie Slovnaft (skupina MOL) a mezinárodní letiště M. R. Štefánika (~55 km od Břeclavi).",
+        "major": False,
+    },
+    {
+        "id": "nb-vienna",
+        "cat": "neighbors",
+        "sub": "nb-infra",
+        "name": "Rafinerie OMV Schwechat & Letiště Vídeň (AT)",
+        "short": "Vídeň / Schwechat (AT)",
+        "region": "Rakousko (Dolní Rakousko)",
+        "lat": 48.13,
+        "lon": 16.56,
+        "dx": -9,
+        "dy": 4,
+        "anchor": "end",
+        "detail": "Největší rakouská ropná rafinerie (OMV) a hlavní mezinárodní letecký uzel střední Evropy (~60 km od Mikulova).",
+        "major": True,
+    },
+]
+
+NEIGHBOR_LABELS = [
+    {"text": "NĚMECKO", "lat": 51.45, "lon": 12.60},
+    {"text": "POLSKO", "lat": 51.35, "lon": 17.40},
+    {"text": "SLOVENSKO", "lat": 48.62, "lon": 18.65},
+    {"text": "RAKOUSKO", "lat": 48.28, "lon": 14.85},
 ]
 
 
@@ -1499,6 +1688,8 @@ def main():
         x, y = proj(c["lon"], c["lat"])
         cities.append({**c, "x": x, "y": y})
 
+    nb_labels = [{"text": n["text"], "x": proj(n["lon"], n["lat"])[0], "y": proj(n["lon"], n["lat"])[1]} for n in NEIGHBOR_LABELS]
+
     payload = {
         "svg": {"w": SVG_W, "h": SVG_H},
         "proj": {
@@ -1514,6 +1705,7 @@ def main():
         "ujezdy": ujezdy,
         "lines": lines,
         "cities": cities,
+        "neighborLabels": nb_labels,
     }
 
     out = ROOT / "data.js"

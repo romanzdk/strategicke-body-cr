@@ -102,6 +102,7 @@
       --heliport: #be123c;
       --d1: #334155;
       --hw: #64748b;
+      --neighbors: #6d28d9;
       --userpin: #2563eb;
       --radius: 10px;
       --font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -126,6 +127,7 @@
         --heliport: #fb7185;
         --d1: #cbd5e1;
         --hw: #94a3b8;
+        --neighbors: #c084fc;
         --userpin: #60a5fa;
       }
     }
@@ -330,6 +332,7 @@
     .dot-aviation { background: var(--aviation); clip-path: polygon(50% 0%, 100% 100%, 0% 100%); width: 10px; height: 9px; }
     .dot-heliport { background: var(--heliport); border-radius: 50%; }
     .dot-highways { background: var(--d1); width: 12px; height: 3.5px; border-radius: 2px; }
+    .dot-neighbors { background: transparent; border: 2px solid var(--neighbors); border-radius: 50%; }
     .dot-choro { background: linear-gradient(90deg, rgba(31,122,76,0.12), rgba(31,122,76,0.6)); border: 1px solid var(--shelter); border-radius: 2px; }
     .dot-user { background: var(--userpin); border-radius: 50%; }
 
@@ -490,6 +493,16 @@
     .cat-gas { fill: var(--gas); }
     .cat-aviation { fill: var(--aviation); }
     .cat-heliport { fill: var(--heliport); }
+    .cat-neighbors { fill: var(--surface); stroke: var(--neighbors); stroke-width: 2.3; }
+    .nb-country-lbl {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      fill: var(--muted);
+      opacity: 0.42;
+      pointer-events: none;
+      user-select: none;
+    }
 
     /* User location pin */
     .user-pin-pulse {
@@ -894,6 +907,9 @@
         <button class="pill" data-layer="highways" aria-pressed="true" type="button">
           <span class="dot dot-highways"></span>Dálnice D1 a tahy
         </button>
+        <button class="pill" data-layer="neighbors" aria-pressed="true" type="button">
+          <span class="dot dot-neighbors"></span>Okolí hranic (DE/PL/SK/AT)
+        </button>
       </div>
     </section>
 
@@ -907,6 +923,7 @@
         <div class="map-tooltip" id="map-tooltip"></div>
         <div class="map-viewport" id="map-viewport">
           <svg id="cz-svg" class="cz-map choro-on" role="img" aria-label="Interaktivní mapa České republiky se strategickými body">
+            <g id="nb-country-layer"></g>
             <g id="kraje-layer"></g>
             <g id="ujezdy-layer"></g>
             <g id="highways-layer"></g>
@@ -1066,7 +1083,7 @@
   <script>
     const DATA = window.MAP_DATA;
     const SVG_NS = "http://www.w3.org/2000/svg";
-    const ALL_LAYER_KEYS = ["choro", "shelter", "military", "ujezd", "infra", "grid", "gas", "aviation", "highways"];
+    const ALL_LAYER_KEYS = ["choro", "shelter", "military", "ujezd", "infra", "grid", "gas", "aviation", "highways", "neighbors"];
     const CAT_LABEL = {
       shelter: "Kryty a bunkry",
       military: "Vojenská základna AČR",
@@ -1077,16 +1094,17 @@
       aviation: "Letiště / bývalý VÚ",
       heliport: "Heliport LZS (Kryštof)",
       highways: "Páteřní dálnice",
+      neighbors: "Strategický bod u sousedů",
       kraj: "Statistika kraje (HZS ČR)",
       user: "Vybraná poloha"
     };
 
     const PRESETS = {
-      overview: ["choro", "shelter", "military", "ujezd", "infra", "grid", "highways"],
+      overview: ["choro", "shelter", "military", "ujezd", "infra", "grid", "highways", "neighbors"],
       all: ALL_LAYER_KEYS,
       shelters: ["choro", "shelter"],
-      army: ["military", "ujezd"],
-      energy: ["infra", "grid", "gas"],
+      army: ["military", "ujezd", "neighbors"],
+      energy: ["infra", "grid", "gas", "neighbors"],
       transport: ["aviation", "highways"]
     };
 
@@ -1096,6 +1114,7 @@
     const svg = document.getElementById("cz-svg");
     svg.setAttribute("viewBox", `0 0 ${DATA.svg.w} ${DATA.svg.h}`);
 
+    const nbCountryLayer = document.getElementById("nb-country-layer");
     const krajeLayer = document.getElementById("kraje-layer");
     const ujezdyLayer = document.getElementById("ujezdy-layer");
     const highwaysLayer = document.getElementById("highways-layer");
@@ -1211,7 +1230,7 @@
         .map(p => ({ ...p, dist: haversineKm(loc.lat, loc.lon, p.lat, p.lon) }))
         .sort((a, b) => a.dist - b.dist);
 
-      const nearestStrategic = ranked.filter(p => p.cat === "military" || p.cat === "infra").slice(0, 3);
+      const nearestStrategic = ranked.filter(p => p.cat === "military" || p.cat === "infra" || p.cat === "neighbors").slice(0, 3);
       const nearestShelter = ranked.find(p => p.cat === "shelter");
       const nearestLzs = ranked.find(p => p.sub === "heliport");
 
@@ -1347,6 +1366,17 @@
       applyZoom();
       mapViewport.scrollTo({ left: 0, top: 0, behavior: "smooth" });
     });
+
+    // 0. Neighbor country watermark labels
+    for (const nb of (DATA.neighborLabels || [])) {
+      const t = document.createElementNS(SVG_NS, "text");
+      t.setAttribute("x", nb.x);
+      t.setAttribute("y", nb.y);
+      t.setAttribute("text-anchor", "middle");
+      t.setAttribute("class", "nb-country-lbl");
+      t.textContent = nb.text;
+      nbCountryLayer.appendChild(t);
+    }
 
     // 1. Kraje polygons + table
     const sortedKraje = [...DATA.kraje].sort((a, b) => b.cap - a.cap);
@@ -1490,6 +1520,13 @@
         rect.setAttribute("rx", p.cat === "shelter" ? "2" : "1");
         rect.setAttribute("class", "marker-shape cat-" + p.cat);
         g.appendChild(rect);
+      } else if (p.cat === "neighbors") {
+        const c = document.createElementNS(SVG_NS, "circle");
+        c.setAttribute("cx", p.x.toFixed(1));
+        c.setAttribute("cy", p.y.toFixed(1));
+        c.setAttribute("r", (p.major ? 5.8 : 4.8).toFixed(1));
+        c.setAttribute("class", "marker-shape cat-neighbors");
+        g.appendChild(c);
       } else if (p.cat === "military" || p.cat === "gas") {
         const c = document.createElementNS(SVG_NS, "circle");
         c.setAttribute("cx", p.x.toFixed(1));
