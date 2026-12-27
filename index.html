@@ -493,13 +493,13 @@
     .cat-gas { fill: var(--gas); }
     .cat-aviation { fill: var(--aviation); }
     .cat-heliport { fill: var(--heliport); }
-    .cat-neighbors { fill: var(--surface); stroke: var(--neighbors); stroke-width: 2.3; }
+    .cat-neighbors { fill: color-mix(in srgb, var(--neighbors) 24%, var(--surface)); stroke: var(--neighbors); stroke-width: 2.6; }
     .nb-country-lbl {
       font-size: 11px;
       font-weight: 700;
       letter-spacing: 0.14em;
       fill: var(--muted);
-      opacity: 0.42;
+      opacity: 0.48;
       pointer-events: none;
       user-select: none;
     }
@@ -1079,7 +1079,7 @@
     </footer>
   </div>
 
-  <script src="./data.js"></script>
+  <script src="./data.js?v=4"></script>
   <script>
     const DATA = window.MAP_DATA;
     const SVG_NS = "http://www.w3.org/2000/svg";
@@ -1568,6 +1568,7 @@
 
     function updateView() {
       svg.classList.toggle("choro-on", activeLayers.has("choro"));
+      nbCountryLayer.classList.toggle("layer-off", !activeLayers.has("neighbors"));
       ujezdyLayer.classList.toggle("layer-off", !activeLayers.has("ujezd"));
       highwaysLayer.classList.toggle("layer-off", !activeLayers.has("highways"));
       gasLinesLayer.classList.toggle("layer-off", !activeLayers.has("gas"));
