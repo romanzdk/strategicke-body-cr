@@ -3,12 +3,86 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Strategické body ČR — mapa krytů, základen, letišť a energetiky</title>
-  <meta name="description" content="Přehledná interaktivní mapa České republiky: kryty civilní ochrany podle krajů (HZS ČR), vojenské základny a újezdy AČR, letiště, heliporty LZS, dálnice D1, elektrárny, rozvodny ČEPS 400 kV, ropovody a plynovody." />
-  <meta property="og:title" content="Strategické body ČR — interaktivní mapa" />
-  <meta property="og:description" content="Kryty civilní ochrany podle krajů, vojenské základny a újezdy AČR, letiště, 10 základen LZS, dálnice D1, elektrárny, rozvodny ČEPS 400 kV, ropovody a plynovody." />
+  <title>Strategické body ČR — mapa krytů, základen AČR, letišť, D1 a energetiky</title>
+  <meta name="description" content="Přehledná interaktivní mapa České republiky: kryty civilní ochrany podle krajů (HZS ČR), vojenské základny a újezdy AČR, letiště, 10 základen LZS, dálnice D1, jaderné elektrárny, rozvodny ČEPS 400 kV, ropovody a plynovody. Zjistěte nejbližší body od vaší polohy." />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <link rel="canonical" href="https://romanzdk.github.io/strategicke-body-cr/" />
+  <meta property="og:title" content="Strategické body ČR — interaktivní mapa krytů, armády a infrastruktury" />
+  <meta property="og:description" content="Kde jsou v Česku stálé kryty civilní ochrany, vojenské základny AČR, letiště, heliporty LZS, dálnice D1, elektrárny, rozvodny ČEPS, ropovody a plynovody." />
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://romanzdk.github.io/strategicke-body-cr/" />
+  <meta property="og:locale" content="cs_CZ" />
+  <meta property="og:site_name" content="Strategické body ČR" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Strategické body ČR — mapa krytů, základen AČR a energetiky" />
+  <meta name="twitter:description" content="Přehledná mapa veřejně známých strategických bodů a krytů civilní ochrany v ČR s vyhledáváním podle města nebo vlastní polohy." />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Strategické body ČR",
+        "url": "https://romanzdk.github.io/strategicke-body-cr/",
+        "inLanguage": "cs",
+        "applicationCategory": "ReferenceApplication",
+        "operatingSystem": "Web",
+        "description": "Přehledná interaktivní mapa veřejně známých strategických bodů v České republice: stálé kryty civilní ochrany podle krajů (HZS ČR), vojenské základny a újezdy Armády ČR, civilní a záložní letiště, 10 základen LZS, dálnice D1, jaderné a klíčové elektrárny, rozvodny ČEPS 400 kV, ropovody IKL a Družba a plynovody NET4GAS.",
+        "author": {
+          "@type": "Person",
+          "name": "Roman",
+          "url": "https://romanzdk.com"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Proč tato mapa strategických bodů ČR vznikla?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Mapa vznikla jako prevence v kontextu zhoršené bezpečnostní situace a eskalace ze strany Ruska. Cílem je na jednom přehledném místě ukázat ověřená veřejná data, aby lidé věděli, kde v Česku leží klíčová infrastruktura, vojenské posádky a jaké jsou reálné možnosti ukrytí v jejich regionu."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Proč je stálých krytů civilní ochrany v ČR tak málo?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Podle evidence HZS ČR je v celé republice 1 557 stálých krytů pro přibližně 313 tisíc lidí, tedy asi 3 % obyvatel (včetně Ochranného systému pražského metra a Strahovského tunelu celostátně kolem 6 %, mimo Prahu však většinou jen 1–3 %). Po roce 1989 se nové stálé kryty přestaly stavět a stát počítá především s improvizovaným ukrytím."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Jak se ukrýt mimo velká města v improvizovaném úkrytu?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Podle metodiky HZS ČR slouží jako improvizovaný úkryt sklepy, suterény, podzemní garáže nebo vnitřní bezokenní místnosti co nejdále od obvodových zdí a skla. Důležité je mít zásobu pitné vody, lékárničku, svítilnu a bateriové rádio."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Jsou bývalé vojenské prostory Milovice, Ralsko nebo Brdy aktivní základny?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Ne. Milovice, Ralsko (Hradčany) ani Brdy dnes nejsou aktivní vojenské základny ani újezdy Armády ČR. V Milovicích (Boží Dar) a Ralsku (Hradčany) však zůstaly dlouhé betonové dráhy bývalých letišť (2 500 m a 2 700 m), proto jsou na mapě zřetelně označené jako bývalé objekty."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Obsahuje mapa utajované vojenské objekty?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Ne. Veškeré údaje pocházejí výhradně z veřejně dostupných oficiálních zdrojů (HZS ČR, Armáda ČR, LZS, ŘLP, ČEPS, MERO ČR, NET4GAS, ČEZ a magistrátní portály)."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
   <style>
     :root {
       --bg: #f6f7f5;
@@ -28,6 +102,7 @@
       --heliport: #be123c;
       --d1: #334155;
       --hw: #64748b;
+      --userpin: #2563eb;
       --radius: 10px;
       --font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     }
@@ -51,6 +126,7 @@
         --heliport: #fb7185;
         --d1: #cbd5e1;
         --hw: #94a3b8;
+        --userpin: #60a5fa;
       }
     }
 
@@ -71,10 +147,10 @@
     .page {
       max-width: 1260px;
       margin: 0 auto;
-      padding: 20px 18px 48px;
+      padding: 18px 16px 48px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
     }
 
     /* Header */
@@ -89,49 +165,100 @@
     }
     .brand h1 {
       margin: 0;
-      font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+      font-size: clamp(1.3rem, 2.4vw, 1.75rem);
       letter-spacing: -0.02em;
       line-height: 1.2;
     }
     .brand p {
       margin: 4px 0 0;
-      font-size: 0.9rem;
+      font-size: 0.89rem;
       color: var(--muted);
-      max-width: 68ch;
+      max-width: 64ch;
     }
-    .search-wrap {
+
+    /* Search & Location bar */
+    .loc-bar {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       gap: 8px;
-      flex: 0 1 330px;
       width: 100%;
     }
     .search-input {
-      width: 100%;
-      padding: 8px 12px;
+      flex: 1 1 220px;
+      min-height: 38px;
+      padding: 7px 12px;
       border: 1px solid var(--border-strong);
       border-radius: 8px;
       background: var(--surface);
       color: var(--ink);
       font: inherit;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
     }
-    .search-input:focus {
-      outline: 2px solid var(--grid);
-      outline-offset: 1px;
-    }
-    .btn-ghost {
-      padding: 8px 11px;
-      border: 1px solid var(--border);
+    .city-select {
+      flex: 0 1 190px;
+      min-height: 38px;
+      padding: 7px 10px;
+      border: 1px solid var(--border-strong);
       border-radius: 8px;
       background: var(--surface);
       color: var(--ink);
       font: inherit;
-      font-size: 0.85rem;
+      font-size: 0.86rem;
+    }
+    .search-input:focus, .city-select:focus {
+      outline: 2px solid var(--grid);
+      outline-offset: 1px;
+    }
+    .btn-loc, .btn-ghost {
+      min-height: 38px;
+      padding: 7px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
+    .btn-loc {
+      border-color: var(--userpin);
+      color: var(--userpin);
+    }
+    .btn-loc:hover { background: color-mix(in srgb, var(--userpin) 10%, var(--surface)); }
+    .btn-ghost { border-color: var(--border); font-weight: 500; }
     .btn-ghost:hover { border-color: var(--border-strong); background: var(--surface-2); }
+
+    .loc-status {
+      font-size: 0.82rem;
+      color: var(--muted);
+      display: none;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 8px 12px;
+      background: color-mix(in srgb, var(--userpin) 9%, var(--surface));
+      border: 1px solid color-mix(in srgb, var(--userpin) 35%, var(--border));
+      border-radius: 8px;
+    }
+    .loc-status.show { display: flex; }
+    .loc-status strong { color: var(--ink); }
+    .loc-clear {
+      margin-left: auto;
+      background: transparent;
+      border: 0;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 0.85rem;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    .loc-clear:hover { background: var(--surface-2); color: var(--ink); }
 
     /* Controls */
     .controls {
@@ -145,6 +272,7 @@
       gap: 6px;
     }
     .preset-btn {
+      min-height: 34px;
       padding: 5px 11px;
       border-radius: 7px;
       border: 1px solid var(--border);
@@ -171,6 +299,7 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      min-height: 32px;
       padding: 4px 10px;
       border-radius: 999px;
       border: 1px solid var(--border);
@@ -184,7 +313,7 @@
       transition: opacity 0.12s, border-color 0.12s;
     }
     .pill:hover { border-color: var(--border-strong); }
-    .pill[aria-pressed="false"] { opacity: 0.38; }
+    .pill[aria-pressed="false"] { opacity: 0.36; }
 
     .dot {
       width: 9px;
@@ -202,6 +331,7 @@
     .dot-heliport { background: var(--heliport); border-radius: 50%; }
     .dot-highways { background: var(--d1); width: 12px; height: 3.5px; border-radius: 2px; }
     .dot-choro { background: linear-gradient(90deg, rgba(31,122,76,0.12), rgba(31,122,76,0.6)); border: 1px solid var(--shelter); border-radius: 2px; }
+    .dot-user { background: var(--userpin); border-radius: 50%; }
 
     /* Workspace */
     .workspace {
@@ -218,7 +348,12 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 14px;
+      padding: 12px;
+      position: relative;
+    }
+    .map-viewport {
+      overflow: auto;
+      -webkit-overflow-scrolling: touch;
       position: relative;
     }
     svg.cz-map {
@@ -226,7 +361,31 @@
       height: auto;
       display: block;
       overflow: visible;
+      transform-origin: top left;
     }
+    .zoom-controls {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      display: flex;
+      gap: 4px;
+      z-index: 6;
+    }
+    .zoom-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: color-mix(in srgb, var(--surface) 92%, transparent);
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+    .zoom-btn:hover { background: var(--surface-2); }
 
     .kraj {
       fill: var(--surface-2);
@@ -271,48 +430,16 @@
       pointer-events: none;
     }
 
-    /* Lines: highways, oil, gas */
+    /* Lines */
     .line-g { cursor: pointer; }
     .line-g.dim { opacity: 0.14; }
-    .line-path {
-      fill: none;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-    .line-d1 {
-      stroke: var(--d1);
-      stroke-width: 3.8;
-      opacity: 0.82;
-    }
-    .line-hw {
-      stroke: var(--hw);
-      stroke-width: 2.1;
-      opacity: 0.65;
-    }
-    .line-ikl {
-      stroke: var(--grid);
-      stroke-width: 2.6;
-      stroke-dasharray: 7 4;
-      opacity: 0.85;
-    }
-    .line-druzba {
-      stroke: var(--druzba);
-      stroke-width: 2.6;
-      stroke-dasharray: 3 4;
-      opacity: 0.85;
-    }
-    .line-gas-major {
-      stroke: var(--gas);
-      stroke-width: 2.8;
-      stroke-dasharray: 9 3 2 3;
-      opacity: 0.88;
-    }
-    .line-gas {
-      stroke: var(--gas);
-      stroke-width: 2.1;
-      stroke-dasharray: 5 3.5;
-      opacity: 0.78;
-    }
+    .line-path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .line-d1 { stroke: var(--d1); stroke-width: 3.8; opacity: 0.82; }
+    .line-hw { stroke: var(--hw); stroke-width: 2.1; opacity: 0.65; }
+    .line-ikl { stroke: var(--grid); stroke-width: 2.6; stroke-dasharray: 7 4; opacity: 0.85; }
+    .line-druzba { stroke: var(--druzba); stroke-width: 2.6; stroke-dasharray: 3 4; opacity: 0.85; }
+    .line-gas-major { stroke: var(--gas); stroke-width: 2.8; stroke-dasharray: 9 3 2 3; opacity: 0.88; }
+    .line-gas { stroke: var(--gas); stroke-width: 2.1; stroke-dasharray: 5 3.5; opacity: 0.78; }
     .line-label {
       font-size: 9.2px;
       font-weight: 700;
@@ -330,22 +457,9 @@
     /* Markers */
     .marker-g { cursor: pointer; transition: opacity 0.12s; }
     .marker-g.dim { opacity: 0.12; }
-    .marker-shape {
-      stroke: var(--surface);
-      stroke-width: 1.6;
-    }
-    .marker-g:hover .marker-shape,
-    .marker-g.active .marker-shape {
-      stroke: var(--ink);
-      stroke-width: 2.4;
-    }
-    .marker-ring {
-      fill: none;
-      stroke: var(--ink);
-      stroke-width: 1.6;
-      opacity: 0;
-      pointer-events: none;
-    }
+    .marker-shape { stroke: var(--surface); stroke-width: 1.6; }
+    .marker-g:hover .marker-shape, .marker-g.active .marker-shape { stroke: var(--ink); stroke-width: 2.4; }
+    .marker-ring { fill: none; stroke: var(--ink); stroke-width: 1.6; opacity: 0; pointer-events: none; }
     .marker-g.active .marker-ring { opacity: 0.8; }
 
     .heli-h {
@@ -358,7 +472,7 @@
     }
 
     .marker-label {
-      font-size: 10.3px;
+      font-size: 10.2px;
       font-weight: 600;
       fill: var(--ink);
       paint-order: stroke;
@@ -367,7 +481,7 @@
       stroke-linejoin: round;
       pointer-events: none;
     }
-    .marker-label.minor { font-size: 9.3px; font-weight: 500; opacity: 0.9; }
+    .marker-label.minor { font-size: 9.2px; font-weight: 500; opacity: 0.9; }
 
     .cat-shelter { fill: var(--shelter); }
     .cat-military { fill: var(--military); }
@@ -377,7 +491,27 @@
     .cat-aviation { fill: var(--aviation); }
     .cat-heliport { fill: var(--heliport); }
 
-    /* Floating hover tooltip */
+    /* User location pin */
+    .user-pin-pulse {
+      fill: var(--userpin);
+      opacity: 0.25;
+    }
+    .user-pin-dot {
+      fill: var(--userpin);
+      stroke: #ffffff;
+      stroke-width: 2.2;
+    }
+    .user-pin-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      fill: var(--userpin);
+      paint-order: stroke;
+      stroke: var(--surface);
+      stroke-width: 3.5px;
+      pointer-events: none;
+    }
+
+    /* Tooltip */
     .map-tooltip {
       position: absolute;
       pointer-events: none;
@@ -404,14 +538,14 @@
       margin-top: 10px;
       padding-top: 10px;
       border-top: 1px solid var(--border);
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--muted);
     }
     .choro-legend {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 8px 12px;
+      gap: 6px 10px;
     }
     .sw {
       display: inline-block;
@@ -463,6 +597,32 @@
       color: var(--muted);
       line-height: 1.5;
     }
+    .nearest-box {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+    }
+    .nearest-box h3 {
+      margin: 0 0 6px;
+      font-size: 0.82rem;
+      color: var(--ink);
+    }
+    .nearest-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .nearest-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      color: var(--muted);
+    }
+    .nearest-list strong { color: var(--ink); font-weight: 600; }
 
     .list-card {
       background: var(--surface);
@@ -485,38 +645,45 @@
       list-style: none;
       margin: 0;
       padding: 0;
-      max-height: 365px;
+      max-height: 350px;
       overflow-y: auto;
     }
     .item-btn {
       width: 100%;
       text-align: left;
-      padding: 8px 14px;
+      padding: 9px 14px;
       border: 0;
       border-bottom: 1px solid var(--border);
       background: transparent;
       color: var(--ink);
       font: inherit;
-      font-size: 0.83rem;
+      font-size: 0.84rem;
       cursor: pointer;
       display: flex;
       align-items: center;
       gap: 9px;
     }
     .item-btn:last-child { border-bottom: 0; }
-    .item-btn:hover { background: var(--surface-2); }
-    .item-btn.active { background: var(--surface-2); font-weight: 600; }
+    .item-btn:hover, .item-btn.active { background: var(--surface-2); }
+    .item-btn.active { font-weight: 600; }
     .item-sub {
       display: block;
       font-size: 0.74rem;
       color: var(--muted);
       font-weight: 400;
     }
+    .item-dist {
+      margin-left: auto;
+      font-size: 0.74rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
 
-    /* Reference sections */
+    /* Bottom sections */
     .bottom-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
       gap: 16px;
       align-items: start;
     }
@@ -540,7 +707,7 @@
       color: var(--muted);
     }
 
-    .table-scroll { overflow-x: auto; }
+    .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
     table {
       width: 100%;
       border-collapse: collapse;
@@ -552,25 +719,12 @@
       border-bottom: 1px solid var(--border);
       white-space: nowrap;
     }
-    th {
-      font-size: 0.76rem;
-      color: var(--muted);
-      font-weight: 600;
-    }
-    td.num, th.num {
-      text-align: right;
-      font-variant-numeric: tabular-nums;
-    }
+    th { font-size: 0.76rem; color: var(--muted); font-weight: 600; }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
     tbody tr { cursor: pointer; }
     tbody tr:hover, tbody tr.active { background: var(--surface-2); }
-    .bar-cell { width: 105px; }
-    .bar-track {
-      width: 100%;
-      height: 7px;
-      border-radius: 4px;
-      background: var(--surface-2);
-      overflow: hidden;
-    }
+    .bar-cell { width: 95px; }
+    .bar-track { width: 100%; height: 7px; border-radius: 4px; background: var(--surface-2); overflow: hidden; }
     .bar-fill { height: 100%; border-radius: 4px; }
     .tier-bar-0 { background: var(--military); }
     .tier-bar-1 { background: var(--infra); }
@@ -578,42 +732,105 @@
     .tier-bar-3 { background: var(--shelter); opacity: 0.85; }
     .tier-bar-4 { background: var(--shelter); }
 
-    .info-block {
+    /* Collapsed FAQ & Sources */
+    .accordion-stack {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 10px;
     }
-    .info-block p {
-      margin: 0;
+    details.faq-item {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg);
+      overflow: hidden;
+    }
+    details.faq-item > summary {
+      padding: 10px 13px;
       font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      user-select: none;
+    }
+    details.faq-item > summary::-webkit-details-marker { display: none; }
+    details.faq-item > summary::after {
+      content: "+";
+      font-size: 1rem;
+      color: var(--muted);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    details.faq-item[open] > summary::after { content: "−"; }
+    details.faq-item > .faq-body {
+      padding: 0 13px 12px;
+      font-size: 0.85rem;
       color: var(--muted);
       line-height: 1.55;
     }
-    .info-block strong { color: var(--ink); }
-    .link-list {
+    details.faq-item > .faq-body p { margin: 0 0 8px; }
+    details.faq-item > .faq-body p:last-child { margin: 0; }
+    details.faq-item > .faq-body strong { color: var(--ink); }
+
+    .source-list {
       list-style: none;
       margin: 0;
       padding: 0;
       display: flex;
       flex-direction: column;
       gap: 8px;
-      font-size: 0.86rem;
     }
-    .link-list li {
-      padding-left: 12px;
+    .source-list li {
+      padding-left: 10px;
       border-left: 2px solid var(--border-strong);
+      font-size: 0.83rem;
     }
-    .link-list span {
+    .source-list span {
       display: block;
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       color: var(--muted);
     }
 
+    /* Footer */
     .site-foot {
-      font-size: 0.78rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px 16px;
+      font-size: 0.8rem;
       color: var(--muted);
-      padding-top: 8px;
+      padding-top: 12px;
       border-top: 1px solid var(--border);
+    }
+    .site-foot a { font-weight: 600; }
+
+    /* Mobile refinements */
+    @media (max-width: 640px) {
+      .page { padding: 12px 12px 36px; gap: 12px; }
+      .topbar { padding-bottom: 10px; }
+      .brand p { font-size: 0.84rem; }
+      .loc-bar { gap: 6px; }
+      .search-input { flex: 1 1 100%; }
+      .city-select { flex: 1 1 150px; }
+      .btn-loc { flex: 1 1 auto; justify-content: center; }
+      .presets, .filters {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 4px;
+        scrollbar-width: none;
+      }
+      .presets::-webkit-scrollbar, .filters::-webkit-scrollbar { display: none; }
+      .preset-btn, .pill { flex-shrink: 0; }
+      .map-card { padding: 8px; }
+      .zoom-controls { top: 6px; right: 6px; }
+      .panel { padding: 13px 14px; }
+      .item-list { max-height: 260px; }
+      .bar-cell { display: none; }
     }
   </style>
 </head>
@@ -624,16 +841,25 @@
         <h1>Strategické body ČR</h1>
         <p>Přehledná mapa krytů civilní ochrany, základen a újezdů AČR, letišť, heliportů LZS, dálnice D1, elektráren, ČEPS 400 kV, ropovodů a plynovodů.</p>
       </div>
-      <div class="search-wrap">
-        <input id="search-input" class="search-input" type="search" placeholder="Hledat město, letiště, LZS, D1, plyn…" aria-label="Hledat na mapě" />
+      <div class="loc-bar">
+        <input id="search-input" class="search-input" type="search" placeholder="Hledat město, letiště, LZS, Milovice, D1…" aria-label="Hledat na mapě" />
+        <select id="city-select" class="city-select" aria-label="Vybrat město na mapě">
+          <option value="">Vybrat město…</option>
+        </select>
+        <button id="geo-btn" class="btn-loc" type="button" title="Zobrazit vaši polohu pomocí GPS prohlížeče">Moje poloha</button>
         <button id="reset-btn" class="btn-ghost" type="button">Reset</button>
+      </div>
+      <div id="loc-status" class="loc-status" aria-live="polite">
+        <span class="dot dot-user"></span>
+        <span id="loc-status-text"></span>
+        <button id="loc-clear" class="loc-clear" type="button" aria-label="Zrušit polohu">✕ Zrušit</button>
       </div>
     </header>
 
     <section class="controls" aria-label="Ovládání vrstev">
       <div class="presets" role="group" aria-label="Rychlé pohledy">
         <button class="preset-btn active" data-preset="overview" type="button">Přehled</button>
-        <button class="preset-btn" data-preset="all" type="button">Vše</button>
+        <button class="preset-btn" id="btn-all-toggle" data-preset="all" type="button" title="Zapne všechny vrstvy; při druhém kliknutí vše odfiltruje">Vše</button>
         <button class="preset-btn" data-preset="shelters" type="button">Jen kryty</button>
         <button class="preset-btn" data-preset="army" type="button">Armáda</button>
         <button class="preset-btn" data-preset="energy" type="button">Energetika a potrubí</button>
@@ -673,23 +899,31 @@
 
     <main class="workspace">
       <div class="map-card" id="map-card">
+        <div class="zoom-controls" aria-label="Přiblížení mapy">
+          <button class="zoom-btn" id="zoom-in" type="button" title="Přiblížit">+</button>
+          <button class="zoom-btn" id="zoom-out" type="button" title="Oddálit">−</button>
+          <button class="zoom-btn" id="zoom-reset" type="button" title="Původní velikost">1:1</button>
+        </div>
         <div class="map-tooltip" id="map-tooltip"></div>
-        <svg id="cz-svg" class="cz-map choro-on" role="img" aria-label="Interaktivní mapa České republiky se strategickými body">
-          <g id="kraje-layer"></g>
-          <g id="ujezdy-layer"></g>
-          <g id="highways-layer"></g>
-          <g id="gas-lines-layer"></g>
-          <g id="oil-lines-layer"></g>
-          <g id="markers-layer"></g>
-        </svg>
+        <div class="map-viewport" id="map-viewport">
+          <svg id="cz-svg" class="cz-map choro-on" role="img" aria-label="Interaktivní mapa České republiky se strategickými body">
+            <g id="kraje-layer"></g>
+            <g id="ujezdy-layer"></g>
+            <g id="highways-layer"></g>
+            <g id="gas-lines-layer"></g>
+            <g id="oil-lines-layer"></g>
+            <g id="markers-layer"></g>
+            <g id="user-layer"></g>
+          </svg>
+        </div>
         <div class="map-footer">
           <div class="choro-legend">
-            <span><strong>Podbarvení krajů (stálé kryty):</strong></span>
-            <span><i class="sw" style="background:rgba(196,49,44,0.2)"></i>&lt;1 tis. míst</span>
+            <span><strong>Kryty v kraji:</strong></span>
+            <span><i class="sw" style="background:rgba(196,49,44,0.2)"></i>&lt;1 tis.</span>
             <span><i class="sw" style="background:rgba(194,120,3,0.2)"></i>4–9 tis.</span>
             <span><i class="sw" style="background:rgba(31,122,76,0.2)"></i>11–18 tis.</span>
             <span><i class="sw" style="background:rgba(31,122,76,0.35)"></i>19–26 tis.</span>
-            <span><i class="sw" style="background:rgba(31,122,76,0.55)"></i>Praha (129 tis. + metro)</span>
+            <span><i class="sw" style="background:rgba(31,122,76,0.55)"></i>Praha</span>
           </div>
           <label class="label-toggle">
             <input id="toggle-labels" type="checkbox" checked />
@@ -705,7 +939,11 @@
             <span id="detail-cat">Kryty a bunkry</span>
           </div>
           <h2 class="detail-title" id="detail-title">Praha – Metro (OSM) a 672 stálých krytů</h2>
-          <p class="detail-text" id="detail-text">Klikněte nebo najeďte na jakýkoli bod, letiště, heliport, dálnici, potrubí či kraj. V přehledu zapínejte a vypínejte vrstvy podle potřeby.</p>
+          <p class="detail-text" id="detail-text">Klikněte nebo najeďte na jakýkoli bod, město nebo kraj. Pomocí tlačítka „Moje poloha“ nebo výběru města zjistíte vzdálenost k nejbližším strategickým bodům.</p>
+          <div class="nearest-box" id="nearest-box" hidden>
+            <h3>Nejbližší strategické body od vybrané polohy</h3>
+            <ul class="nearest-list" id="nearest-list"></ul>
+          </div>
         </div>
 
         <div class="list-card">
@@ -730,7 +968,7 @@
                 <th class="num">Kryty</th>
                 <th class="num">Veřejné</th>
                 <th class="num">Kapacita (míst)</th>
-                <th>Poměr</th>
+                <th class="bar-cell">Poměr</th>
               </tr>
             </thead>
             <tbody id="kraje-tbody"></tbody>
@@ -738,41 +976,89 @@
         </div>
       </div>
 
-      <div class="panel info-block">
-        <div>
-          <h2>Proč je stálých krytů v ČR tak málo?</h2>
-          <p>Po roce 1989 přestala ČR budovat nové stálé tlakově odolné úkryty a část starých byla zrušena. Stálé kryty dnes pojmou zhruba <strong>3 % obyvatel</strong> (s pražským metrem a Strahovským tunelem kolem 6 %, mimo Prahu ale většinou jen 1–3 %). Pro většinu populace stát počítá s <strong>improvizovaným ukrytím</strong> — sklepy, suterény, podzemními garážemi a vnitřními bezokenními místnostmi.</p>
-        </div>
+      <div class="panel">
+        <h2>Časté otázky (FAQ) a zdroje</h2>
+        <p class="panel-sub">Rozklikněte jednotlivé odpovědi nebo kompletní seznam oficiálních zdrojů dat.</p>
+        <div class="accordion-stack">
+          <details class="faq-item">
+            <summary>Proč tato mapa vznikla?</summary>
+            <div class="faq-body">
+              <p>V reakci na zhoršenou bezpečnostní situaci v Evropě a eskalaci ze strany Ruska. Nejde o šíření paniky, ale o <strong>prevenci a přehlednost</strong>: aby lidé na jednom místě viděli ověřená veřejná data o tom, kde v Česku leží klíčové vojenské a energetické body a jaké jsou reálné možnosti ukrytí v jejich okolí.</p>
+            </div>
+          </details>
 
-        <div>
-          <h2>Kde hledat nejbližší kryt a zdroje dat</h2>
-          <ul class="link-list">
-            <li>
-              <a href="https://bezpecnost.praha.eu/mapy/ukryti-a-sireny" target="_blank" rel="noopener">Bezpečnostní portál hl. m. Prahy</a>
-              <span>Oficiální mapa krytů, ochranného systému metra a sirén v Praze</span>
-            </li>
-            <li>
-              <a href="https://gis.plzen.eu/bezpecnemesto/" target="_blank" rel="noopener">Bezpečná Plzeň (GIS)</a>
-              <span>Veřejná vrstva stálých krytů civilní ochrany v Plzni</span>
-            </li>
-            <li>
-              <a href="https://kamseukryt.cz/" target="_blank" rel="noopener">Kam se ukrýt (data HZS ČR)</a>
-              <span>Přehled a statistiky evidovaných stálých úkrytů v krajích</span>
-            </li>
-            <li>
-              <a href="https://acr.mo.gov.cz/" target="_blank" rel="noopener">Armáda ČR</a> ·
-              <a href="https://www.ceps.cz/" target="_blank" rel="noopener">ČEPS</a> ·
-              <a href="https://www.mero.cz/" target="_blank" rel="noopener">MERO ČR</a> ·
-              <a href="https://www.net4gas.cz/" target="_blank" rel="noopener">NET4GAS</a>
-              <span>Veřejné informace o posádkách, 400 kV síti, ropovodech a plynovodech</span>
-            </li>
-          </ul>
+          <details class="faq-item">
+            <summary>Proč je stálých krytů v ČR tak málo?</summary>
+            <div class="faq-body">
+              <p>Po roce 1989 přestala ČR budovat nové stálé tlakově odolné úkryty a řada starých byla zrušena. Stálé kryty dnes pojmou jen zhruba <strong>3 % obyvatel</strong> (s pražským metrem a Strahovským tunelem celostátně kolem 6 %, mimo Prahu většinou jen 1–3 % — například Liberecký kraj má jen 3 evidované kryty).</p>
+              <p>Pro drtivou většinu lidí stát počítá s <strong>improvizovaným ukrytím</strong> v běžných budovách.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Jak se ukrýt mimo velká města (improvizovaný úkryt)?</summary>
+            <div class="faq-body">
+              <p>Podle metodiky HZS ČR jsou nejvhodnější <strong>sklepy, suterény, podzemní garáže</strong> nebo vnitřní bezokenní místnosti (chodba, koupelna) co nejdále od oken a obvodových zdí. Vyplatí se mít doma základní zásobu pitné vody, lékárničku, svítilnu, powerbanku a malé rádio na baterky.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Co bývalé vojenské prostory (Milovice, Ralsko, Brdy)?</summary>
+            <div class="faq-body">
+              <p><strong>Milovice, Ralsko ani Brdy už nejsou aktivní vojenské základny</strong> ani vojenské újezdy AČR (sovětské posádky odešly v roce 1991, VÚ Brdy zanikl v roce 2016).</p>
+              <p>V Milovicích (letiště Boží Dar, dráha 2 500 m) a Ralsku (letiště Hradčany, dráha 2 700 m) ale zůstaly zachované dlouhé betonové dráhy, proto je v mapě najdete ve vrstvě letišť jasně označené jako bývalé vojenské prostory.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Obsahuje mapa tajné vojenské objekty?</summary>
+            <div class="faq-body">
+              <p>Ne. Mapa vychází ze 100 % <strong>veřejně dostupných oficiálních zdrojů</strong> (Armáda ČR, HZS ČR, ČEPS, MERO, NET4GAS, ŘLP, ČEZ). Neobsahuje utajované objekty, všechny lokální obecní kryty ani malá travnatá sportovní letiště.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Exaktní zdroje dat a oficiální mapy krytů</summary>
+            <div class="faq-body">
+              <ul class="source-list">
+                <li>
+                  <a href="https://kamseukryt.cz/" target="_blank" rel="noopener">HZS ČR / Kam se ukrýt</a>
+                  <span>Centrální evidence stálých úkrytů (STOÚ/STNÚ) podle krajů — 1 557 krytů, 313 576 míst</span>
+                </li>
+                <li>
+                  <a href="https://bezpecnost.praha.eu/mapy/ukryti-a-sireny" target="_blank" rel="noopener">Bezpečnostní portál hl. m. Prahy</a>
+                  <span>Přesná adresní mapa krytů, Ochranného systému metra (OSM) a sirén v Praze</span>
+                </li>
+                <li>
+                  <a href="https://gis.plzen.eu/bezpecnemesto/" target="_blank" rel="noopener">Bezpečná Plzeň (GIS)</a>
+                  <span>Veřejná vrstva stálých krytů civilní ochrany v Plzni</span>
+                </li>
+                <li>
+                  <a href="https://acr.mo.gov.cz/" target="_blank" rel="noopener">Armáda České republiky (MO ČR)</a>
+                  <span>Veřejný seznam posádek, brigád, leteckých základen a 4 vojenských újezdů</span>
+                </li>
+                <li>
+                  <a href="https://www.ceps.cz/" target="_blank" rel="noopener">ČEPS, a.s.</a> · <a href="https://www.cez.cz/" target="_blank" rel="noopener">Skupina ČEZ</a>
+                  <span>Přenosová soustava 400 kV, jaderné elektrárny Temelín a Dukovany, PVE Dlouhé stráně, Vltavská kaskáda</span>
+                </li>
+                <li>
+                  <a href="https://www.mero.cz/" target="_blank" rel="noopener">MERO ČR</a> · <a href="https://www.net4gas.cz/" target="_blank" rel="noopener">NET4GAS</a> · <a href="https://www.czgs.cz/" target="_blank" rel="noopener">Gas Storage CZ</a>
+                  <span>Ropovody IKL a Družba, CTR Nelahozeves, plynovod Gazela, tranzitní plynovody a podzemní zásobníky plynu</span>
+                </li>
+                <li>
+                  <a href="https://aim.rlp.cz/" target="_blank" rel="noopener">ŘLP ČR (AIP)</a> · <a href="https://www.rsd.cz/" target="_blank" rel="noopener">ŘSD ČR</a>
+                  <span>Veřejná letiště se zpevněnou dráhou, síť 10 základen LZS (Kryštof 01–18) a páteřní dálniční síť (D1, D2, D5, D8, D11)</span>
+                </li>
+              </ul>
+            </div>
+          </details>
         </div>
       </div>
     </section>
 
     <footer class="site-foot">
-      Pouze veřejně dostupná data (HZS ČR, AČR, LZS, ŘLP, ČEPS, MERO ČR, NET4GAS, ČEZ). Mapa slouží jako orientační přehled a neobsahuje utajované objekty ani všechny lokální kryty či malá travnatá letiště.
+      <span>Pouze veřejně dostupná data (HZS ČR, AČR, LZS, ŘLP, ČEPS, MERO ČR, NET4GAS, ČEZ). Orientační přehled bez utajovaných objektů.</span>
+      <span>Vytvořil <a href="https://romanzdk.com" target="_blank" rel="noopener">romanzdk.com</a></span>
     </footer>
   </div>
 
@@ -780,6 +1066,7 @@
   <script>
     const DATA = window.MAP_DATA;
     const SVG_NS = "http://www.w3.org/2000/svg";
+    const ALL_LAYER_KEYS = ["choro", "shelter", "military", "ujezd", "infra", "grid", "gas", "aviation", "highways"];
     const CAT_LABEL = {
       shelter: "Kryty a bunkry",
       military: "Vojenská základna AČR",
@@ -787,15 +1074,16 @@
       infra: "Elektrárna / rafinerie",
       grid: "ČEPS 400 kV / ropovod",
       gas: "Plynovod / zásobník plynu",
-      aviation: "Letiště / heliport LZS",
+      aviation: "Letiště / bývalý VÚ",
       heliport: "Heliport LZS (Kryštof)",
       highways: "Páteřní dálnice",
-      kraj: "Statistika kraje (HZS ČR)"
+      kraj: "Statistika kraje (HZS ČR)",
+      user: "Vybraná poloha"
     };
 
     const PRESETS = {
       overview: ["choro", "shelter", "military", "ujezd", "infra", "grid", "highways"],
-      all: ["choro", "shelter", "military", "ujezd", "infra", "grid", "gas", "aviation", "highways"],
+      all: ALL_LAYER_KEYS,
       shelters: ["choro", "shelter"],
       army: ["military", "ujezd"],
       energy: ["infra", "grid", "gas"],
@@ -803,6 +1091,7 @@
     };
 
     const mapCard = document.getElementById("map-card");
+    const mapViewport = document.getElementById("map-viewport");
     const tooltip = document.getElementById("map-tooltip");
     const svg = document.getElementById("cz-svg");
     svg.setAttribute("viewBox", `0 0 ${DATA.svg.w} ${DATA.svg.h}`);
@@ -813,24 +1102,53 @@
     const gasLinesLayer = document.getElementById("gas-lines-layer");
     const oilLinesLayer = document.getElementById("oil-lines-layer");
     const markersLayer = document.getElementById("markers-layer");
+    const userLayer = document.getElementById("user-layer");
+
     const itemList = document.getElementById("item-list");
     const listCount = document.getElementById("list-count");
     const krajeTbody = document.getElementById("kraje-tbody");
     const searchInput = document.getElementById("search-input");
+    const citySelect = document.getElementById("city-select");
+    const geoBtn = document.getElementById("geo-btn");
+    const locStatus = document.getElementById("loc-status");
+    const locStatusText = document.getElementById("loc-status-text");
+    const locClear = document.getElementById("loc-clear");
     const toggleLabels = document.getElementById("toggle-labels");
+    const btnAllToggle = document.getElementById("btn-all-toggle");
 
     const detailTitle = document.getElementById("detail-title");
     const detailCat = document.getElementById("detail-cat");
     const detailText = document.getElementById("detail-text");
     const detailDot = document.getElementById("detail-dot");
+    const nearestBox = document.getElementById("nearest-box");
+    const nearestList = document.getElementById("nearest-list");
 
     const activeLayers = new Set(PRESETS.overview);
     let selectedId = "kryt-praha";
     let selectedKraj = null;
+    let userLocation = null; // { name, lat, lon, region? }
     let query = "";
+    let zoomLevel = 1;
 
     function norm(str) {
       return (str || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    }
+
+    function projLatLon(lon, lat) {
+      const p = DATA.proj;
+      return {
+        x: p.offsetX + (lon - p.lonMin) * p.cosLat * p.scale,
+        y: p.offsetY + (p.latMax - lat) * p.scale
+      };
+    }
+
+    function haversineKm(lat1, lon1, lat2, lon2) {
+      const R = 6371;
+      const dLat = (lat2 - lat1) * Math.PI / 180;
+      const dLon = (lon2 - lon1) * Math.PI / 180;
+      const a = Math.sin(dLat / 2) ** 2 +
+        Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * Math.sin(dLon / 2) ** 2;
+      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
     }
 
     function showTooltip(e, text) {
@@ -840,9 +1158,7 @@
       tooltip.style.top = (e.clientY - rect.top - 6) + "px";
       tooltip.classList.add("show");
     }
-    function hideTooltip() {
-      tooltip.classList.remove("show");
-    }
+    function hideTooltip() { tooltip.classList.remove("show"); }
 
     function dotClass(item) {
       if (item.sub === "heliport") return "dot-heliport";
@@ -857,6 +1173,77 @@
       detailDot.className = "dot " + (sub === "heliport" ? "dot-heliport" : (cat === "kraj" ? "dot-choro" : "dot-" + cat));
     }
 
+    function setUserLocation(loc) {
+      userLocation = loc;
+      userLayer.innerHTML = "";
+      if (!loc) {
+        locStatus.classList.remove("show");
+        nearestBox.hidden = true;
+        citySelect.value = "";
+        updateView();
+        return;
+      }
+
+      const pt = projLatLon(loc.lon, loc.lat);
+      const pulse = document.createElementNS(SVG_NS, "circle");
+      pulse.setAttribute("cx", pt.x.toFixed(1));
+      pulse.setAttribute("cy", pt.y.toFixed(1));
+      pulse.setAttribute("r", "13");
+      pulse.setAttribute("class", "user-pin-pulse");
+      userLayer.appendChild(pulse);
+
+      const dot = document.createElementNS(SVG_NS, "circle");
+      dot.setAttribute("cx", pt.x.toFixed(1));
+      dot.setAttribute("cy", pt.y.toFixed(1));
+      dot.setAttribute("r", "5.5");
+      dot.setAttribute("class", "user-pin-dot");
+      userLayer.appendChild(dot);
+
+      const lbl = document.createElementNS(SVG_NS, "text");
+      lbl.setAttribute("x", (pt.x + 9).toFixed(1));
+      lbl.setAttribute("y", (pt.y - 8).toFixed(1));
+      lbl.setAttribute("class", "user-pin-label");
+      lbl.textContent = loc.name;
+      userLayer.appendChild(lbl);
+
+      // Compute nearest strategic points (military, infra, aviation/LZS, shelter)
+      const ranked = DATA.points
+        .map(p => ({ ...p, dist: haversineKm(loc.lat, loc.lon, p.lat, p.lon) }))
+        .sort((a, b) => a.dist - b.dist);
+
+      const nearestStrategic = ranked.filter(p => p.cat === "military" || p.cat === "infra").slice(0, 3);
+      const nearestShelter = ranked.find(p => p.cat === "shelter");
+      const nearestLzs = ranked.find(p => p.sub === "heliport");
+
+      const picks = [...nearestStrategic];
+      if (nearestShelter && !picks.some(x => x.id === nearestShelter.id)) picks.push(nearestShelter);
+      if (nearestLzs && !picks.some(x => x.id === nearestLzs.id)) picks.push(nearestLzs);
+
+      nearestList.innerHTML = "";
+      for (const item of picks) {
+        const li = document.createElement("li");
+        li.innerHTML = `<span><strong>${item.short}</strong></span><span>${Math.round(item.dist)} km</span>`;
+        nearestList.appendChild(li);
+      }
+      nearestBox.hidden = false;
+
+      const krajInfo = loc.region ? DATA.kraje.find(k => k.name === loc.region) : null;
+      const krajSummary = krajInfo
+        ? `V kraji (${krajInfo.short}): ${krajInfo.total} stálých krytů (${krajInfo.cap.toLocaleString("cs-CZ")} míst).`
+        : "Zobrazeny vzdálenosti k nejbližším strategickým bodům v ČR.";
+
+      locStatusText.innerHTML = `<strong>${loc.name}</strong> — nejbližší strategický bod: ${nearestStrategic[0].short} (${Math.round(nearestStrategic[0].dist)} km). ${krajSummary}`;
+      locStatus.classList.add("show");
+      showDetail(loc.name, "user", `${krajSummary} Seznam bodů níže je seřazený podle vzdálenosti od této polohy.`);
+
+      if (krajInfo) {
+        document.querySelectorAll(".kraj").forEach(el => {
+          el.classList.toggle("selected", el.dataset.kraj === krajInfo.name);
+        });
+      }
+      updateView();
+    }
+
     function selectKraj(name) {
       selectedKraj = name;
       selectedId = null;
@@ -869,12 +1256,8 @@
           `Evidovaných stálých krytů: ${k.total} (z toho veřejných: ${k.public}), celková kapacita: ${k.cap.toLocaleString("cs-CZ")} míst${extra}. ${k.note}`
         );
       }
-      document.querySelectorAll(".kraj").forEach(el => {
-        el.classList.toggle("selected", el.dataset.kraj === name);
-      });
-      document.querySelectorAll("#kraje-tbody tr").forEach(tr => {
-        tr.classList.toggle("active", tr.dataset.kraj === name);
-      });
+      document.querySelectorAll(".kraj").forEach(el => el.classList.toggle("selected", el.dataset.kraj === name));
+      document.querySelectorAll("#kraje-tbody tr").forEach(tr => tr.classList.toggle("active", tr.dataset.kraj === name));
       syncSelection();
     }
 
@@ -883,18 +1266,87 @@
       selectedKraj = null;
       document.querySelectorAll(".kraj.selected").forEach(el => el.classList.remove("selected"));
       document.querySelectorAll("#kraje-tbody tr.active").forEach(tr => tr.classList.remove("active"));
-      showDetail(item.name, item.cat, item.detail, item.sub);
+      const distNote = (userLocation && item.lat != null)
+        ? ` (${Math.round(haversineKm(userLocation.lat, userLocation.lon, item.lat, item.lon))} km od ${userLocation.name})`
+        : "";
+      showDetail(item.name + distNote, item.cat, item.detail, item.sub);
       syncSelection();
     }
 
     function syncSelection() {
-      document.querySelectorAll(".marker-g").forEach(el => {
-        el.classList.toggle("active", el.dataset.id === selectedId);
-      });
-      document.querySelectorAll(".item-btn").forEach(el => {
-        el.classList.toggle("active", el.dataset.id === selectedId);
-      });
+      document.querySelectorAll(".marker-g").forEach(el => el.classList.toggle("active", el.dataset.id === selectedId));
+      document.querySelectorAll(".item-btn").forEach(el => el.classList.toggle("active", el.dataset.id === selectedId));
     }
+
+    // Populate city selector
+    for (const c of DATA.cities) {
+      const opt = document.createElement("option");
+      opt.value = c.name;
+      opt.textContent = c.name;
+      citySelect.appendChild(opt);
+    }
+
+    citySelect.addEventListener("change", () => {
+      const c = DATA.cities.find(x => x.name === citySelect.value);
+      setUserLocation(c || null);
+    });
+
+    geoBtn.addEventListener("click", () => {
+      if (!navigator.geolocation) {
+        locStatusText.textContent = "Prohlížeč nepodporuje geolokaci — vyberte své město v seznamu.";
+        locStatus.classList.add("show");
+        return;
+      }
+      geoBtn.textContent = "Zjišťuji…";
+      navigator.geolocation.getCurrentPosition(
+        pos => {
+          geoBtn.textContent = "Moje poloha";
+          const { latitude, longitude } = pos.coords;
+          if (latitude < 48.2 || latitude > 51.4 || longitude < 11.7 || longitude > 19.3) {
+            locStatusText.textContent = "Vaše poloha leží mimo ČR — pro prohlížení vyberte české město ze seznamu.";
+            locStatus.classList.add("show");
+            return;
+          }
+          citySelect.value = "";
+          // Find nearest city to infer kraj
+          const nearestCity = DATA.cities
+            .map(c => ({ ...c, d: haversineKm(latitude, longitude, c.lat, c.lon) }))
+            .sort((a, b) => a.d - b.d)[0];
+          setUserLocation({
+            name: "Moje poloha",
+            lat: latitude,
+            lon: longitude,
+            region: nearestCity ? nearestCity.region : null
+          });
+        },
+        () => {
+          geoBtn.textContent = "Moje poloha";
+          locStatusText.textContent = "Polohu se nepodařilo načíst (zamítnuto nebo nedostupné) — vyberte město ze seznamu.";
+          locStatus.classList.add("show");
+        },
+        { enableHighAccuracy: false, timeout: 8000 }
+      );
+    });
+
+    locClear.addEventListener("click", () => setUserLocation(null));
+
+    // Zoom controls
+    function applyZoom() {
+      svg.style.width = (zoomLevel * 100) + "%";
+    }
+    document.getElementById("zoom-in").addEventListener("click", () => {
+      zoomLevel = Math.min(2.4, +(zoomLevel + 0.35).toFixed(2));
+      applyZoom();
+    });
+    document.getElementById("zoom-out").addEventListener("click", () => {
+      zoomLevel = Math.max(1, +(zoomLevel - 0.35).toFixed(2));
+      applyZoom();
+    });
+    document.getElementById("zoom-reset").addEventListener("click", () => {
+      zoomLevel = 1;
+      applyZoom();
+      mapViewport.scrollTo({ left: 0, top: 0, behavior: "smooth" });
+    });
 
     // 1. Kraje polygons + table
     const sortedKraje = [...DATA.kraje].sort((a, b) => b.cap - a.cap);
@@ -958,18 +1410,17 @@
       ujezdyLayer.appendChild(g);
     }
 
-    // 3. Lines (highways, gas pipelines, oil pipelines)
+    // 3. Lines
     for (const ln of DATA.lines) {
       const g = document.createElementNS(SVG_NS, "g");
       g.setAttribute("class", "line-g");
       g.dataset.id = ln.id;
 
-      // Invisible wider hit target for effortless hovering
       const hit = document.createElementNS(SVG_NS, "polyline");
       hit.setAttribute("points", ln.points);
       hit.setAttribute("fill", "none");
       hit.setAttribute("stroke", "transparent");
-      hit.setAttribute("stroke-width", "11");
+      hit.setAttribute("stroke-width", "12");
       g.appendChild(hit);
 
       const pl = document.createElementNS(SVG_NS, "polyline");
@@ -1054,7 +1505,7 @@
         g.appendChild(dia);
       }
 
-      const isSecondary = (p.cat === "aviation" && !p.major) || p.cat === "gas";
+      const isSecondary = ((p.cat === "aviation" || p.cat === "military") && !p.major && (p.id.startsWith("lzs-") || p.id.startsWith("air-m") || p.id.startsWith("air-r") || p.id.startsWith("mil-st") || p.id.startsWith("mil-ty") || p.id.startsWith("mil-bu") || p.id.startsWith("mil-jh") || p.id.startsWith("mil-vy"))) || p.cat === "gas";
       const lbl = document.createElementNS(SVG_NS, "text");
       lbl.setAttribute("x", (p.x + p.dx).toFixed(1));
       lbl.setAttribute("y", (p.y + p.dy).toFixed(1));
@@ -1085,9 +1536,8 @@
       gasLinesLayer.classList.toggle("layer-off", !activeLayers.has("gas"));
       oilLinesLayer.classList.toggle("layer-off", !activeLayers.has("grid"));
 
-      // Auto-hide secondary labels when many point layers are simultaneously active
       const pointLayerCount = ["shelter", "military", "infra", "grid", "gas", "aviation"].filter(l => activeLayers.has(l)).length;
-      svg.classList.toggle("dense-mode", pointLayerCount >= 4 && !query);
+      svg.classList.toggle("dense-mode", pointLayerCount >= 3 && !query);
 
       document.querySelectorAll(".marker-g").forEach(el => {
         const p = DATA.points.find(x => x.id === el.dataset.id);
@@ -1109,20 +1559,46 @@
         document.querySelectorAll(".kraj").forEach(el => {
           el.classList.toggle("selected", matchedKraj && el.dataset.kraj === matchedKraj.name);
         });
-      } else if (!selectedKraj) {
+      } else if (!selectedKraj && !userLocation) {
         document.querySelectorAll(".kraj.selected").forEach(el => el.classList.remove("selected"));
       }
 
-      const visibleItems = ALL_ITEMS.filter(item => activeLayers.has(item.cat) && matchesQuery(item));
+      let visibleItems = ALL_ITEMS.filter(item => activeLayers.has(item.cat) && matchesQuery(item));
+      if (userLocation) {
+        visibleItems = visibleItems.map(item => ({
+          ...item,
+          _dist: item.lat != null ? haversineKm(userLocation.lat, userLocation.lon, item.lat, item.lon) : 9999
+        })).sort((a, b) => a._dist - b._dist);
+      }
+
+      // Also offer quick city pin in list if query matches a city
+      const matchedCities = query ? DATA.cities.filter(c => norm(c.name).includes(query)).slice(0, 3) : [];
+
       listCount.textContent = visibleItems.length;
       itemList.innerHTML = "";
 
-      if (visibleItems.length === 0) {
+      for (const c of matchedCities) {
+        const li = document.createElement("li");
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "item-btn";
+        btn.innerHTML = `<span class="dot dot-user"></span><span>Ukázat město: <strong>${c.name}</strong><span class="item-sub">${c.region}</span></span>`;
+        btn.addEventListener("click", () => {
+          citySelect.value = c.name;
+          setUserLocation(c);
+        });
+        li.appendChild(btn);
+        itemList.appendChild(li);
+      }
+
+      if (visibleItems.length === 0 && matchedCities.length === 0) {
         const li = document.createElement("li");
         li.style.padding = "14px";
         li.style.fontSize = "0.84rem";
         li.style.color = "var(--muted)";
-        li.textContent = "Žádný bod neodpovídá filtru.";
+        li.textContent = activeLayers.size === 0
+          ? "Všechny vrstvy jsou vypnuté. Zapněte vrstvu výše."
+          : "Žádný bod neodpovídá filtru.";
         itemList.appendChild(li);
       } else {
         for (const item of visibleItems) {
@@ -1131,7 +1607,8 @@
           btn.type = "button";
           btn.className = "item-btn" + (item.id === selectedId ? " active" : "");
           btn.dataset.id = item.id;
-          btn.innerHTML = `<span class="dot ${dotClass(item)}"></span><span>${item.short}<span class="item-sub">${item.region || ""}</span></span>`;
+          const distHtml = (userLocation && item._dist < 9000) ? `<span class="item-dist">${Math.round(item._dist)} km</span>` : "";
+          btn.innerHTML = `<span class="dot ${dotClass(item)}"></span><span>${item.short}<span class="item-sub">${item.region || ""}</span></span>${distHtml}`;
           btn.addEventListener("click", () => selectItem(item));
           li.appendChild(btn);
           itemList.appendChild(li);
@@ -1145,6 +1622,10 @@
       document.querySelectorAll(".pill").forEach(btn => {
         btn.setAttribute("aria-pressed", activeLayers.has(btn.dataset.layer) ? "true" : "false");
       });
+      const allActive = activeLayers.size === ALL_LAYER_KEYS.length;
+      const noneActive = activeLayers.size === 0;
+      btnAllToggle.textContent = allActive ? "Vše (odznačit)" : (noneActive ? "Vše (zobrazit)" : "Vše");
+
       document.querySelectorAll(".preset-btn").forEach(btn => {
         const p = PRESETS[btn.dataset.preset];
         const exact = p.length === activeLayers.size && p.every(l => activeLayers.has(l));
@@ -1164,8 +1645,19 @@
 
     document.querySelectorAll(".preset-btn").forEach(btn => {
       btn.addEventListener("click", () => {
-        activeLayers.clear();
-        for (const l of PRESETS[btn.dataset.preset]) activeLayers.add(l);
+        const preset = btn.dataset.preset;
+        if (preset === "all") {
+          // Toggle: if all are ON -> turn ALL OFF; otherwise turn ALL ON
+          if (activeLayers.size === ALL_LAYER_KEYS.length) {
+            activeLayers.clear();
+          } else {
+            activeLayers.clear();
+            for (const l of ALL_LAYER_KEYS) activeLayers.add(l);
+          }
+        } else {
+          activeLayers.clear();
+          for (const l of PRESETS[preset]) activeLayers.add(l);
+        }
         syncControlButtons();
         updateView();
       });
@@ -1185,10 +1677,13 @@
       query = "";
       selectedKraj = null;
       selectedId = "kryt-praha";
+      zoomLevel = 1;
+      applyZoom();
       toggleLabels.checked = true;
       svg.classList.remove("labels-off");
       activeLayers.clear();
       for (const l of PRESETS.overview) activeLayers.add(l);
+      setUserLocation(null);
       syncControlButtons();
       selectItem(DATA.points[0]);
       updateView();
