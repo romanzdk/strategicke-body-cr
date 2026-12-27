@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Strategické body ČR — mapa krytů, základen a energetiky</title>
-  <meta name="description" content="Přehledná interaktivní mapa České republiky: kryty civilní ochrany podle krajů (HZS ČR), vojenské základny a újezdy AČR, jaderné elektrárny, rafinerie, rozvodny ČEPS 400 kV a ropovody." />
+  <title>Strategické body ČR — mapa krytů, základen, letišť a energetiky</title>
+  <meta name="description" content="Přehledná interaktivní mapa České republiky: kryty civilní ochrany podle krajů (HZS ČR), vojenské základny a újezdy AČR, letiště, heliporty LZS, dálnice D1, elektrárny, rozvodny ČEPS 400 kV, ropovody a plynovody." />
   <meta property="og:title" content="Strategické body ČR — interaktivní mapa" />
-  <meta property="og:description" content="Kryty civilní ochrany podle krajů, vojenské základny a újezdy AČR, elektrárny, rafinerie, rozvodny ČEPS 400 kV a ropovody IKL a Družba." />
+  <meta property="og:description" content="Kryty civilní ochrany podle krajů, vojenské základny a újezdy AČR, letiště, 10 základen LZS, dálnice D1, elektrárny, rozvodny ČEPS 400 kV, ropovody a plynovody." />
   <meta property="og:type" content="website" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <style>
@@ -23,6 +23,11 @@
       --infra: #c27803;
       --grid: #1d5fa8;
       --druzba: #7c3aed;
+      --gas: #0f766e;
+      --aviation: #0369a1;
+      --heliport: #be123c;
+      --d1: #334155;
+      --hw: #64748b;
       --radius: 10px;
       --font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     }
@@ -41,6 +46,11 @@
         --infra: #f0a528;
         --grid: #569cf2;
         --druzba: #a78bfa;
+        --gas: #2dd4bf;
+        --aviation: #38bdf8;
+        --heliport: #fb7185;
+        --d1: #cbd5e1;
+        --hw: #94a3b8;
       }
     }
 
@@ -59,12 +69,12 @@
     a:hover { text-decoration: underline; }
 
     .page {
-      max-width: 1240px;
+      max-width: 1260px;
       margin: 0 auto;
       padding: 20px 18px 48px;
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 16px;
     }
 
     /* Header */
@@ -85,15 +95,15 @@
     }
     .brand p {
       margin: 4px 0 0;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       color: var(--muted);
-      max-width: 62ch;
+      max-width: 68ch;
     }
     .search-wrap {
       display: flex;
       align-items: center;
       gap: 8px;
-      flex: 0 1 320px;
+      flex: 0 1 330px;
       width: 100%;
     }
     .search-input {
@@ -123,13 +133,11 @@
     }
     .btn-ghost:hover { border-color: var(--border-strong); background: var(--surface-2); }
 
-    /* Controls bar */
+    /* Controls */
     .controls {
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px 14px;
+      flex-direction: column;
+      gap: 8px;
     }
     .presets {
       display: flex;
@@ -163,20 +171,20 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 5px 10px;
+      padding: 4px 10px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--ink);
       font: inherit;
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       font-weight: 500;
       cursor: pointer;
       user-select: none;
       transition: opacity 0.12s, border-color 0.12s;
     }
     .pill:hover { border-color: var(--border-strong); }
-    .pill[aria-pressed="false"] { opacity: 0.4; }
+    .pill[aria-pressed="false"] { opacity: 0.38; }
 
     .dot {
       width: 9px;
@@ -189,19 +197,21 @@
     .dot-ujezd { background: color-mix(in srgb, var(--military) 25%, transparent); border: 1.5px dashed var(--military); border-radius: 50%; }
     .dot-infra { background: var(--infra); transform: rotate(45deg); width: 8px; height: 8px; }
     .dot-grid { background: var(--grid); border-radius: 2px; }
+    .dot-gas { background: var(--gas); border-radius: 50%; }
+    .dot-aviation { background: var(--aviation); clip-path: polygon(50% 0%, 100% 100%, 0% 100%); width: 10px; height: 9px; }
+    .dot-heliport { background: var(--heliport); border-radius: 50%; }
+    .dot-highways { background: var(--d1); width: 12px; height: 3.5px; border-radius: 2px; }
     .dot-choro { background: linear-gradient(90deg, rgba(31,122,76,0.12), rgba(31,122,76,0.6)); border: 1px solid var(--shelter); border-radius: 2px; }
 
-    /* Main workspace: Map + Side inspector */
+    /* Workspace */
     .workspace {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 330px;
+      grid-template-columns: minmax(0, 1fr) 335px;
       gap: 16px;
       align-items: start;
     }
     @media (max-width: 960px) {
-      .workspace {
-        grid-template-columns: 1fr;
-      }
+      .workspace { grid-template-columns: 1fr; }
     }
 
     .map-card {
@@ -209,6 +219,7 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 14px;
+      position: relative;
     }
     svg.cz-map {
       width: 100%;
@@ -238,7 +249,8 @@
     .layer-off { display: none; }
     .labels-off .marker-label,
     .labels-off .ujezd-label,
-    .labels-off .pipe-label { display: none; }
+    .labels-off .line-label { display: none; }
+    .dense-mode .marker-label.secondary { display: none; }
 
     .ujezd-shape {
       fill: color-mix(in srgb, var(--military) 18%, transparent);
@@ -259,38 +271,73 @@
       pointer-events: none;
     }
 
-    .pipe-line {
+    /* Lines: highways, oil, gas */
+    .line-g { cursor: pointer; }
+    .line-g.dim { opacity: 0.14; }
+    .line-path {
       fill: none;
-      stroke-width: 2.8;
       stroke-linecap: round;
       stroke-linejoin: round;
-      cursor: pointer;
+    }
+    .line-d1 {
+      stroke: var(--d1);
+      stroke-width: 3.8;
+      opacity: 0.82;
+    }
+    .line-hw {
+      stroke: var(--hw);
+      stroke-width: 2.1;
+      opacity: 0.65;
+    }
+    .line-ikl {
+      stroke: var(--grid);
+      stroke-width: 2.6;
+      stroke-dasharray: 7 4;
       opacity: 0.85;
     }
-    .pipe-g.dim { opacity: 0.16; }
-    .pipe-ikl { stroke: var(--grid); stroke-dasharray: 7 4; }
-    .pipe-druzba { stroke: var(--druzba); stroke-dasharray: 3 4; }
-    .pipe-label {
-      font-size: 9.5px;
+    .line-druzba {
+      stroke: var(--druzba);
+      stroke-width: 2.6;
+      stroke-dasharray: 3 4;
+      opacity: 0.85;
+    }
+    .line-gas-major {
+      stroke: var(--gas);
+      stroke-width: 2.8;
+      stroke-dasharray: 9 3 2 3;
+      opacity: 0.88;
+    }
+    .line-gas {
+      stroke: var(--gas);
+      stroke-width: 2.1;
+      stroke-dasharray: 5 3.5;
+      opacity: 0.78;
+    }
+    .line-label {
+      font-size: 9.2px;
       font-weight: 700;
-      fill: var(--grid);
       paint-order: stroke;
       stroke: var(--surface);
-      stroke-width: 3px;
+      stroke-width: 3.2px;
       pointer-events: none;
     }
-    .pipe-label.pipe-druzba-lbl { fill: var(--druzba); }
+    .line-label.line-d1-lbl { font-size: 10.5px; fill: var(--d1); }
+    .line-label.line-hw-lbl { fill: var(--hw); }
+    .line-label.line-ikl-lbl { fill: var(--grid); }
+    .line-label.line-druzba-lbl { fill: var(--druzba); }
+    .line-label.line-gas-lbl, .line-label.line-gas-major-lbl { fill: var(--gas); }
 
+    /* Markers */
     .marker-g { cursor: pointer; transition: opacity 0.12s; }
-    .marker-g.dim { opacity: 0.14; }
+    .marker-g.dim { opacity: 0.12; }
     .marker-shape {
       stroke: var(--surface);
-      stroke-width: 1.7;
+      stroke-width: 1.6;
     }
     .marker-g:hover .marker-shape,
     .marker-g.active .marker-shape {
       stroke: var(--ink);
-      stroke-width: 2.5;
+      stroke-width: 2.4;
     }
     .marker-ring {
       fill: none;
@@ -299,10 +346,19 @@
       opacity: 0;
       pointer-events: none;
     }
-    .marker-g.active .marker-ring { opacity: 0.75; }
+    .marker-g.active .marker-ring { opacity: 0.8; }
+
+    .heli-h {
+      font-size: 7.5px;
+      font-weight: 800;
+      fill: #ffffff;
+      text-anchor: middle;
+      dominant-baseline: central;
+      pointer-events: none;
+    }
 
     .marker-label {
-      font-size: 10.5px;
+      font-size: 10.3px;
       font-weight: 600;
       fill: var(--ink);
       paint-order: stroke;
@@ -311,12 +367,33 @@
       stroke-linejoin: round;
       pointer-events: none;
     }
-    .marker-label.minor { font-size: 9.5px; font-weight: 500; opacity: 0.9; }
+    .marker-label.minor { font-size: 9.3px; font-weight: 500; opacity: 0.9; }
 
     .cat-shelter { fill: var(--shelter); }
     .cat-military { fill: var(--military); }
     .cat-infra { fill: var(--infra); }
     .cat-grid { fill: var(--grid); }
+    .cat-gas { fill: var(--gas); }
+    .cat-aviation { fill: var(--aviation); }
+    .cat-heliport { fill: var(--heliport); }
+
+    /* Floating hover tooltip */
+    .map-tooltip {
+      position: absolute;
+      pointer-events: none;
+      background: var(--ink);
+      color: var(--bg);
+      padding: 5px 9px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      white-space: nowrap;
+      opacity: 0;
+      transform: translate(-50%, -120%);
+      transition: opacity 0.08s;
+      z-index: 10;
+    }
+    .map-tooltip.show { opacity: 0.94; }
 
     .map-footer {
       display: flex;
@@ -355,7 +432,7 @@
       font-weight: 500;
     }
 
-    /* Inspector + List */
+    /* Sidebar */
     .sidebar {
       display: flex;
       flex-direction: column;
@@ -377,12 +454,12 @@
     }
     .detail-title {
       margin: 0 0 6px;
-      font-size: 1rem;
+      font-size: 0.98rem;
       line-height: 1.3;
     }
     .detail-text {
       margin: 0;
-      font-size: 0.87rem;
+      font-size: 0.86rem;
       color: var(--muted);
       line-height: 1.5;
     }
@@ -408,7 +485,7 @@
       list-style: none;
       margin: 0;
       padding: 0;
-      max-height: 360px;
+      max-height: 365px;
       overflow-y: auto;
     }
     .item-btn {
@@ -420,7 +497,7 @@
       background: transparent;
       color: var(--ink);
       font: inherit;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -431,12 +508,12 @@
     .item-btn.active { background: var(--surface-2); font-weight: 600; }
     .item-sub {
       display: block;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       color: var(--muted);
       font-weight: 400;
     }
 
-    /* Reference sections below */
+    /* Reference sections */
     .bottom-grid {
       display: grid;
       grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
@@ -485,8 +562,7 @@
       font-variant-numeric: tabular-nums;
     }
     tbody tr { cursor: pointer; }
-    tbody tr:hover { background: var(--surface-2); }
-    tbody tr.active { background: var(--surface-2); }
+    tbody tr:hover, tbody tr.active { background: var(--surface-2); }
     .bar-cell { width: 105px; }
     .bar-track {
       width: 100%;
@@ -546,20 +622,22 @@
     <header class="topbar">
       <div class="brand">
         <h1>Strategické body ČR</h1>
-        <p>Orientační mapa krytů civilní ochrany, vojenských základen AČR, újezdů, klíčových elektráren, rozvoden ČEPS 400 kV a ropovodů.</p>
+        <p>Přehledná mapa krytů civilní ochrany, základen a újezdů AČR, letišť, heliportů LZS, dálnice D1, elektráren, ČEPS 400 kV, ropovodů a plynovodů.</p>
       </div>
       <div class="search-wrap">
-        <input id="search-input" class="search-input" type="search" placeholder="Hledat město, základnu, kraj…" aria-label="Hledat na mapě" />
+        <input id="search-input" class="search-input" type="search" placeholder="Hledat město, letiště, LZS, D1, plyn…" aria-label="Hledat na mapě" />
         <button id="reset-btn" class="btn-ghost" type="button">Reset</button>
       </div>
     </header>
 
     <section class="controls" aria-label="Ovládání vrstev">
       <div class="presets" role="group" aria-label="Rychlé pohledy">
-        <button class="preset-btn active" data-preset="all" type="button">Vše</button>
+        <button class="preset-btn active" data-preset="overview" type="button">Přehled</button>
+        <button class="preset-btn" data-preset="all" type="button">Vše</button>
         <button class="preset-btn" data-preset="shelters" type="button">Jen kryty</button>
         <button class="preset-btn" data-preset="army" type="button">Armáda</button>
-        <button class="preset-btn" data-preset="energy" type="button">Energetika a ropa</button>
+        <button class="preset-btn" data-preset="energy" type="button">Energetika a potrubí</button>
+        <button class="preset-btn" data-preset="transport" type="button">Letiště, heliporty a D1</button>
       </div>
 
       <div class="filters" role="group" aria-label="Jednotlivé vrstvy">
@@ -573,7 +651,7 @@
           <span class="dot dot-military"></span>Základny AČR
         </button>
         <button class="pill" data-layer="ujezd" aria-pressed="true" type="button">
-          <span class="dot dot-ujezd"></span>Vojenské újezdy
+          <span class="dot dot-ujezd"></span>Újezdy
         </button>
         <button class="pill" data-layer="infra" aria-pressed="true" type="button">
           <span class="dot dot-infra"></span>Elektrárny / rafinerie
@@ -581,15 +659,27 @@
         <button class="pill" data-layer="grid" aria-pressed="true" type="button">
           <span class="dot dot-grid"></span>ČEPS 400 kV + ropovody
         </button>
+        <button class="pill" data-layer="gas" aria-pressed="false" type="button">
+          <span class="dot dot-gas"></span>Plynovody + zásobníky
+        </button>
+        <button class="pill" data-layer="aviation" aria-pressed="false" type="button">
+          <span class="dot dot-aviation"></span>Letiště a heliporty LZS
+        </button>
+        <button class="pill" data-layer="highways" aria-pressed="true" type="button">
+          <span class="dot dot-highways"></span>Dálnice D1 a tahy
+        </button>
       </div>
     </section>
 
     <main class="workspace">
-      <div class="map-card">
+      <div class="map-card" id="map-card">
+        <div class="map-tooltip" id="map-tooltip"></div>
         <svg id="cz-svg" class="cz-map choro-on" role="img" aria-label="Interaktivní mapa České republiky se strategickými body">
           <g id="kraje-layer"></g>
           <g id="ujezdy-layer"></g>
-          <g id="pipes-layer"></g>
+          <g id="highways-layer"></g>
+          <g id="gas-lines-layer"></g>
+          <g id="oil-lines-layer"></g>
           <g id="markers-layer"></g>
         </svg>
         <div class="map-footer">
@@ -615,7 +705,7 @@
             <span id="detail-cat">Kryty a bunkry</span>
           </div>
           <h2 class="detail-title" id="detail-title">Praha – Metro (OSM) a 672 stálých krytů</h2>
-          <p class="detail-text" id="detail-text">Klikněte nebo najeďte na jakýkoli bod, kraj, újezd nebo ropovod v mapě. V celé ČR pokrývají stálé kryty jen ~3 % populace (s pražským metrem ~6 %).</p>
+          <p class="detail-text" id="detail-text">Klikněte nebo najeďte na jakýkoli bod, letiště, heliport, dálnici, potrubí či kraj. V přehledu zapínejte a vypínejte vrstvy podle potřeby.</p>
         </div>
 
         <div class="list-card">
@@ -672,8 +762,9 @@
             <li>
               <a href="https://acr.mo.gov.cz/" target="_blank" rel="noopener">Armáda ČR</a> ·
               <a href="https://www.ceps.cz/" target="_blank" rel="noopener">ČEPS</a> ·
-              <a href="https://www.mero.cz/" target="_blank" rel="noopener">MERO ČR</a>
-              <span>Veřejné informace o posádkách, přenosové soustavě 400 kV a ropovodech</span>
+              <a href="https://www.mero.cz/" target="_blank" rel="noopener">MERO ČR</a> ·
+              <a href="https://www.net4gas.cz/" target="_blank" rel="noopener">NET4GAS</a>
+              <span>Veřejné informace o posádkách, 400 kV síti, ropovodech a plynovodech</span>
             </li>
           </ul>
         </div>
@@ -681,7 +772,7 @@
     </section>
 
     <footer class="site-foot">
-      Pouze veřejně dostupná data (HZS ČR, AČR, ČEPS, MERO ČR, ČEZ). Mapa slouží jako orientační přehled a neobsahuje utajované objekty ani kompletní seznam lokálních krytů.
+      Pouze veřejně dostupná data (HZS ČR, AČR, LZS, ŘLP, ČEPS, MERO ČR, NET4GAS, ČEZ). Mapa slouží jako orientační přehled a neobsahuje utajované objekty ani všechny lokální kryty či malá travnatá letiště.
     </footer>
   </div>
 
@@ -695,22 +786,32 @@
       ujezd: "Vojenský újezd AČR",
       infra: "Elektrárna / rafinerie",
       grid: "ČEPS 400 kV / ropovod",
+      gas: "Plynovod / zásobník plynu",
+      aviation: "Letiště / heliport LZS",
+      heliport: "Heliport LZS (Kryštof)",
+      highways: "Páteřní dálnice",
       kraj: "Statistika kraje (HZS ČR)"
     };
 
     const PRESETS = {
-      all: ["choro", "shelter", "military", "ujezd", "infra", "grid"],
+      overview: ["choro", "shelter", "military", "ujezd", "infra", "grid", "highways"],
+      all: ["choro", "shelter", "military", "ujezd", "infra", "grid", "gas", "aviation", "highways"],
       shelters: ["choro", "shelter"],
       army: ["military", "ujezd"],
-      energy: ["infra", "grid"]
+      energy: ["infra", "grid", "gas"],
+      transport: ["aviation", "highways"]
     };
 
+    const mapCard = document.getElementById("map-card");
+    const tooltip = document.getElementById("map-tooltip");
     const svg = document.getElementById("cz-svg");
     svg.setAttribute("viewBox", `0 0 ${DATA.svg.w} ${DATA.svg.h}`);
 
     const krajeLayer = document.getElementById("kraje-layer");
     const ujezdyLayer = document.getElementById("ujezdy-layer");
-    const pipesLayer = document.getElementById("pipes-layer");
+    const highwaysLayer = document.getElementById("highways-layer");
+    const gasLinesLayer = document.getElementById("gas-lines-layer");
+    const oilLinesLayer = document.getElementById("oil-lines-layer");
     const markersLayer = document.getElementById("markers-layer");
     const itemList = document.getElementById("item-list");
     const listCount = document.getElementById("list-count");
@@ -723,7 +824,7 @@
     const detailText = document.getElementById("detail-text");
     const detailDot = document.getElementById("detail-dot");
 
-    const activeLayers = new Set(PRESETS.all);
+    const activeLayers = new Set(PRESETS.overview);
     let selectedId = "kryt-praha";
     let selectedKraj = null;
     let query = "";
@@ -732,11 +833,28 @@
       return (str || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
     }
 
-    function showDetail(title, cat, text) {
+    function showTooltip(e, text) {
+      const rect = mapCard.getBoundingClientRect();
+      tooltip.textContent = text;
+      tooltip.style.left = (e.clientX - rect.left) + "px";
+      tooltip.style.top = (e.clientY - rect.top - 6) + "px";
+      tooltip.classList.add("show");
+    }
+    function hideTooltip() {
+      tooltip.classList.remove("show");
+    }
+
+    function dotClass(item) {
+      if (item.sub === "heliport") return "dot-heliport";
+      if (item.cat === "kraj") return "dot-choro";
+      return "dot-" + item.cat;
+    }
+
+    function showDetail(title, cat, text, sub) {
       detailTitle.textContent = title;
-      detailCat.textContent = CAT_LABEL[cat] || cat;
+      detailCat.textContent = sub === "heliport" ? CAT_LABEL.heliport : (CAT_LABEL[cat] || cat);
       detailText.textContent = text;
-      detailDot.className = "dot dot-" + (cat === "kraj" ? "choro" : cat);
+      detailDot.className = "dot " + (sub === "heliport" ? "dot-heliport" : (cat === "kraj" ? "dot-choro" : "dot-" + cat));
     }
 
     function selectKraj(name) {
@@ -765,7 +883,7 @@
       selectedKraj = null;
       document.querySelectorAll(".kraj.selected").forEach(el => el.classList.remove("selected"));
       document.querySelectorAll("#kraje-tbody tr.active").forEach(tr => tr.classList.remove("active"));
-      showDetail(item.name, item.cat, item.detail);
+      showDetail(item.name, item.cat, item.detail, item.sub);
       syncSelection();
     }
 
@@ -778,7 +896,7 @@
       });
     }
 
-    // 1. Render Kraje polygons + table
+    // 1. Kraje polygons + table
     const sortedKraje = [...DATA.kraje].sort((a, b) => b.cap - a.cap);
     const maxCap = sortedKraje[0].cap;
 
@@ -805,12 +923,12 @@
       `;
       tr.addEventListener("click", () => {
         selectKraj(k.name);
-        document.querySelector(".map-card").scrollIntoView({ behavior: "smooth", block: "nearest" });
+        mapCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
       });
       krajeTbody.appendChild(tr);
     }
 
-    // 2. Render Ujezdy
+    // 2. Ujezdy
     for (const u of DATA.ujezdy) {
       const g = document.createElementNS(SVG_NS, "g");
       g.setAttribute("class", "ujezd-g");
@@ -833,36 +951,51 @@
       lbl.textContent = u.short;
       g.appendChild(lbl);
 
+      g.addEventListener("mousemove", e => showTooltip(e, u.name));
+      g.addEventListener("mouseleave", hideTooltip);
       g.addEventListener("mouseenter", () => showDetail(u.name, u.cat, u.detail));
       g.addEventListener("click", () => selectItem(u));
       ujezdyLayer.appendChild(g);
     }
 
-    // 3. Render Pipelines
-    for (const pipe of DATA.pipes) {
+    // 3. Lines (highways, gas pipelines, oil pipelines)
+    for (const ln of DATA.lines) {
       const g = document.createElementNS(SVG_NS, "g");
-      g.setAttribute("class", "pipe-g");
-      g.dataset.id = pipe.id;
+      g.setAttribute("class", "line-g");
+      g.dataset.id = ln.id;
+
+      // Invisible wider hit target for effortless hovering
+      const hit = document.createElementNS(SVG_NS, "polyline");
+      hit.setAttribute("points", ln.points);
+      hit.setAttribute("fill", "none");
+      hit.setAttribute("stroke", "transparent");
+      hit.setAttribute("stroke-width", "11");
+      g.appendChild(hit);
 
       const pl = document.createElementNS(SVG_NS, "polyline");
-      pl.setAttribute("points", pipe.points);
-      pl.setAttribute("class", "pipe-line " + pipe.color_cls);
+      pl.setAttribute("points", ln.points);
+      pl.setAttribute("class", "line-path " + ln.color_cls);
       g.appendChild(pl);
 
       const lbl = document.createElementNS(SVG_NS, "text");
-      lbl.setAttribute("x", pipe.lx);
-      lbl.setAttribute("y", pipe.ly);
+      lbl.setAttribute("x", ln.lx);
+      lbl.setAttribute("y", ln.ly);
       lbl.setAttribute("text-anchor", "middle");
-      lbl.setAttribute("class", "pipe-label " + pipe.color_cls + "-lbl");
-      lbl.textContent = pipe.short;
+      lbl.setAttribute("class", "line-label " + ln.color_cls + "-lbl");
+      lbl.textContent = ln.short;
       g.appendChild(lbl);
 
-      g.addEventListener("mouseenter", () => showDetail(pipe.name, pipe.cat, pipe.detail));
-      g.addEventListener("click", () => selectItem(pipe));
-      pipesLayer.appendChild(g);
+      g.addEventListener("mousemove", e => showTooltip(e, ln.name));
+      g.addEventListener("mouseleave", hideTooltip);
+      g.addEventListener("mouseenter", () => showDetail(ln.name, ln.cat, ln.detail));
+      g.addEventListener("click", () => selectItem(ln));
+
+      if (ln.cat === "highways") highwaysLayer.appendChild(g);
+      else if (ln.cat === "gas") gasLinesLayer.appendChild(g);
+      else oilLinesLayer.appendChild(g);
     }
 
-    // 4. Render Markers
+    // 4. Markers
     for (const p of DATA.points) {
       const g = document.createElementNS(SVG_NS, "g");
       g.setAttribute("class", "marker-g");
@@ -877,41 +1010,67 @@
       ring.setAttribute("class", "marker-ring");
       g.appendChild(ring);
 
-      let shape;
-      if (p.cat === "shelter" || p.cat === "grid") {
-        shape = document.createElementNS(SVG_NS, "rect");
-        shape.setAttribute("x", (p.x - r).toFixed(1));
-        shape.setAttribute("y", (p.y - r).toFixed(1));
-        shape.setAttribute("width", (r * 2).toFixed(1));
-        shape.setAttribute("height", (r * 2).toFixed(1));
-        shape.setAttribute("rx", p.cat === "shelter" ? "2" : "1");
-      } else if (p.cat === "military") {
-        shape = document.createElementNS(SVG_NS, "circle");
-        shape.setAttribute("cx", p.x.toFixed(1));
-        shape.setAttribute("cy", p.y.toFixed(1));
-        shape.setAttribute("r", r.toFixed(1));
+      if (p.sub === "heliport") {
+        const c = document.createElementNS(SVG_NS, "circle");
+        c.setAttribute("cx", p.x.toFixed(1));
+        c.setAttribute("cy", p.y.toFixed(1));
+        c.setAttribute("r", "5.8");
+        c.setAttribute("class", "marker-shape cat-heliport");
+        g.appendChild(c);
+
+        const h = document.createElementNS(SVG_NS, "text");
+        h.setAttribute("x", p.x.toFixed(1));
+        h.setAttribute("y", (p.y + 0.3).toFixed(1));
+        h.setAttribute("class", "heli-h");
+        h.textContent = "H";
+        g.appendChild(h);
+      } else if (p.sub === "airport") {
+        const s = p.major ? 6.8 : 5.4;
+        const tri = document.createElementNS(SVG_NS, "polygon");
+        tri.setAttribute("points", `${p.x},${(p.y - s).toFixed(1)} ${(p.x + s).toFixed(1)},${(p.y + s * 0.85).toFixed(1)} ${(p.x - s).toFixed(1)},${(p.y + s * 0.85).toFixed(1)}`);
+        tri.setAttribute("class", "marker-shape cat-aviation");
+        g.appendChild(tri);
+      } else if (p.cat === "shelter" || p.cat === "grid") {
+        const rect = document.createElementNS(SVG_NS, "rect");
+        rect.setAttribute("x", (p.x - r).toFixed(1));
+        rect.setAttribute("y", (p.y - r).toFixed(1));
+        rect.setAttribute("width", (r * 2).toFixed(1));
+        rect.setAttribute("height", (r * 2).toFixed(1));
+        rect.setAttribute("rx", p.cat === "shelter" ? "2" : "1");
+        rect.setAttribute("class", "marker-shape cat-" + p.cat);
+        g.appendChild(rect);
+      } else if (p.cat === "military" || p.cat === "gas") {
+        const c = document.createElementNS(SVG_NS, "circle");
+        c.setAttribute("cx", p.x.toFixed(1));
+        c.setAttribute("cy", p.y.toFixed(1));
+        c.setAttribute("r", r.toFixed(1));
+        c.setAttribute("class", "marker-shape cat-" + p.cat);
+        g.appendChild(c);
       } else {
         const s = r + 1.2;
-        shape = document.createElementNS(SVG_NS, "polygon");
-        shape.setAttribute("points", `${p.x},${(p.y - s).toFixed(1)} ${(p.x + s).toFixed(1)},${p.y} ${p.x},${(p.y + s).toFixed(1)} ${(p.x - s).toFixed(1)},${p.y}`);
+        const dia = document.createElementNS(SVG_NS, "polygon");
+        dia.setAttribute("points", `${p.x},${(p.y - s).toFixed(1)} ${(p.x + s).toFixed(1)},${p.y} ${p.x},${(p.y + s).toFixed(1)} ${(p.x - s).toFixed(1)},${p.y}`);
+        dia.setAttribute("class", "marker-shape cat-" + p.cat);
+        g.appendChild(dia);
       }
-      shape.setAttribute("class", "marker-shape cat-" + p.cat);
-      g.appendChild(shape);
 
+      const isSecondary = (p.cat === "aviation" && !p.major) || p.cat === "gas";
       const lbl = document.createElementNS(SVG_NS, "text");
       lbl.setAttribute("x", (p.x + p.dx).toFixed(1));
       lbl.setAttribute("y", (p.y + p.dy).toFixed(1));
       lbl.setAttribute("text-anchor", p.anchor || "start");
-      lbl.setAttribute("class", "marker-label" + (p.major ? "" : " minor"));
+      lbl.setAttribute("class", "marker-label" + (p.major ? "" : " minor") + (isSecondary ? " secondary" : ""));
       lbl.textContent = p.short;
       g.appendChild(lbl);
 
-      g.addEventListener("mouseenter", () => showDetail(p.name, p.cat, p.detail));
+      g.addEventListener("mousemove", e => showTooltip(e, p.name));
+      g.addEventListener("mouseleave", hideTooltip);
+      g.addEventListener("mouseenter", () => showDetail(p.name, p.cat, p.detail, p.sub));
       g.addEventListener("click", () => selectItem(p));
       markersLayer.appendChild(g);
     }
 
-    const ALL_ITEMS = [...DATA.points, ...DATA.ujezdy, ...DATA.pipes];
+    const ALL_ITEMS = [...DATA.points, ...DATA.ujezdy, ...DATA.lines];
 
     function matchesQuery(item) {
       if (!query) return true;
@@ -922,9 +1081,14 @@
     function updateView() {
       svg.classList.toggle("choro-on", activeLayers.has("choro"));
       ujezdyLayer.classList.toggle("layer-off", !activeLayers.has("ujezd"));
-      pipesLayer.classList.toggle("layer-off", !activeLayers.has("grid"));
+      highwaysLayer.classList.toggle("layer-off", !activeLayers.has("highways"));
+      gasLinesLayer.classList.toggle("layer-off", !activeLayers.has("gas"));
+      oilLinesLayer.classList.toggle("layer-off", !activeLayers.has("grid"));
 
-      // Highlight/dim elements based on active layers + search query
+      // Auto-hide secondary labels when many point layers are simultaneously active
+      const pointLayerCount = ["shelter", "military", "infra", "grid", "gas", "aviation"].filter(l => activeLayers.has(l)).length;
+      svg.classList.toggle("dense-mode", pointLayerCount >= 4 && !query);
+
       document.querySelectorAll(".marker-g").forEach(el => {
         const p = DATA.points.find(x => x.id === el.dataset.id);
         const visible = activeLayers.has(p.cat);
@@ -935,12 +1099,11 @@
         const u = DATA.ujezdy.find(x => x.id === el.dataset.id);
         el.classList.toggle("dim", !matchesQuery(u));
       });
-      document.querySelectorAll(".pipe-g").forEach(el => {
-        const pipe = DATA.pipes.find(x => x.id === el.dataset.id);
-        el.classList.toggle("dim", !matchesQuery(pipe));
+      document.querySelectorAll(".line-g").forEach(el => {
+        const ln = DATA.lines.find(x => x.id === el.dataset.id);
+        el.classList.toggle("dim", !matchesQuery(ln));
       });
 
-      // Highlight matching kraj if query matches a kraj name
       if (query) {
         const matchedKraj = DATA.kraje.find(k => norm(k.name).includes(query));
         document.querySelectorAll(".kraj").forEach(el => {
@@ -950,7 +1113,6 @@
         document.querySelectorAll(".kraj.selected").forEach(el => el.classList.remove("selected"));
       }
 
-      // Render side list
       const visibleItems = ALL_ITEMS.filter(item => activeLayers.has(item.cat) && matchesQuery(item));
       listCount.textContent = visibleItems.length;
       itemList.innerHTML = "";
@@ -969,7 +1131,7 @@
           btn.type = "button";
           btn.className = "item-btn" + (item.id === selectedId ? " active" : "");
           btn.dataset.id = item.id;
-          btn.innerHTML = `<span class="dot dot-${item.cat}"></span><span>${item.short}<span class="item-sub">${item.region || ""}</span></span>`;
+          btn.innerHTML = `<span class="dot ${dotClass(item)}"></span><span>${item.short}<span class="item-sub">${item.region || ""}</span></span>`;
           btn.addEventListener("click", () => selectItem(item));
           li.appendChild(btn);
           itemList.appendChild(li);
@@ -1026,7 +1188,7 @@
       toggleLabels.checked = true;
       svg.classList.remove("labels-off");
       activeLayers.clear();
-      for (const l of PRESETS.all) activeLayers.add(l);
+      for (const l of PRESETS.overview) activeLayers.add(l);
       syncControlButtons();
       selectItem(DATA.points[0]);
       updateView();
