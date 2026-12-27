@@ -474,6 +474,36 @@
       place-items: center;
     }
     .zoom-btn:hover { background: var(--surface-2); }
+    .map-card:fullscreen,
+    .map-card.is-fullscreen {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      width: 100%;
+      height: 100%;
+      max-width: none;
+      margin: 0;
+      border-radius: 0;
+      border: 0;
+      padding: 14px 16px;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+    }
+    .map-card:fullscreen .map-viewport,
+    .map-card.is-fullscreen .map-viewport {
+      flex: 1 1 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 0;
+    }
+    .map-card:fullscreen svg.cz-map,
+    .map-card.is-fullscreen svg.cz-map {
+      max-height: calc(100% - 8px);
+      width: auto;
+      max-width: 100%;
+    }
 
     .kraj {
       fill: var(--surface-2);
@@ -961,10 +991,11 @@
     </section>
 
     <main class="card map-card" id="map-card">
-      <div class="zoom-controls" aria-label="Přiblížení mapy">
-        <button class="zoom-btn" id="zoom-in" type="button" title="Přiblížit">+</button>
-        <button class="zoom-btn" id="zoom-out" type="button" title="Oddálit">−</button>
-        <button class="zoom-btn" id="zoom-reset" type="button" title="Původní velikost">1:1</button>
+      <div class="zoom-controls" aria-label="Přiblížení a zobrazení mapy">
+        <button class="zoom-btn" id="zoom-in" type="button" title="Přiblížit" aria-label="Přiblížit">+</button>
+        <button class="zoom-btn" id="zoom-out" type="button" title="Oddálit" aria-label="Oddálit">−</button>
+        <button class="zoom-btn" id="zoom-reset" type="button" title="Původní velikost" aria-label="Původní velikost">1:1</button>
+        <button class="zoom-btn" id="fullscreen-btn" type="button" title="Zobrazit mapu na celou obrazovku" aria-label="Celá obrazovka" aria-pressed="false">⛶</button>
       </div>
       <div class="map-tooltip" id="map-tooltip"></div>
       <div class="map-viewport" id="map-viewport">
@@ -1126,11 +1157,12 @@
     </details>
 
     <footer class="site-foot">
-      <span>Pouze veřejně dostupná data (HZS ČR, AČR, LZS, ŘLP, ČEPS, MERO ČR, NET4GAS, ČEZ). Orientační přehled bez utajovaných objektů.</span>
+      <span>Pouze veřejně dostupná data (HZS ČR, AČR, LZS, ŘLP, ČEPS, MERO ČR, NET4GAS, ČEZ). Bez cookies; návštěvnost měří <a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener">GoatCounter</a>.</span>
       <span>Vytvořil <a href="https://romanzdk.com" target="_blank" rel="noopener">romanzdk.com</a></span>
     </footer>
   </div>
 
+  <script data-goatcounter="https://strategickebodycr.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ" crossorigin="anonymous"></script>
   <script src="./data.js?v=4"></script>
   <script>
     const DATA = window.MAP_DATA;
@@ -1407,6 +1439,10 @@
     detailClear.addEventListener("click", clearSelection);
     document.addEventListener("keydown", e => {
       if (e.key === "Escape") {
+        if (mapCard.classList.contains("is-fullscreen")) {
+          setCssFullscreen(false);
+          return;
+        }
         clearSelection();
         searchResults.classList.remove("show");
       }
@@ -1463,8 +1499,47 @@
 
     locClear.addEventListener("click", () => setUserLocation(null));
 
-    // Zoom controls
-    function applyZoom() { svg.style.width = (zoomLevel * 100) + "%"; }
+    // Zoom & Fullscreen controls
+    const fullscreenBtn = document.getElementById("fullscreen-btn");
+    function applyZoom() {
+      const inFs = document.fullscreenElement === mapCard || mapCard.classList.contains("is-fullscreen");
+      if (inFs && zoomLevel === 1) {
+        svg.style.width = "";
+      } else {
+        svg.style.width = (zoomLevel * 100) + "%";
+      }
+    }
+    function syncFullscreenBtn() {
+      const active = document.fullscreenElement === mapCard || mapCard.classList.contains("is-fullscreen");
+      fullscreenBtn.textContent = active ? "✕" : "⛶";
+      fullscreenBtn.title = active ? "Zavřít celou obrazovku (Esc)" : "Zobrazit mapu na celou obrazovku";
+      fullscreenBtn.setAttribute("aria-pressed", active ? "true" : "false");
+      applyZoom();
+    }
+    function setCssFullscreen(on) {
+      mapCard.classList.toggle("is-fullscreen", on);
+      document.body.style.overflow = on ? "hidden" : "";
+      syncFullscreenBtn();
+    }
+    fullscreenBtn.addEventListener("click", async () => {
+      if (document.fullscreenElement === mapCard) {
+        await document.exitFullscreen().catch(() => {});
+        return;
+      }
+      if (mapCard.classList.contains("is-fullscreen")) {
+        setCssFullscreen(false);
+        return;
+      }
+      if (mapCard.requestFullscreen) {
+        try {
+          await mapCard.requestFullscreen();
+          return;
+        } catch (_) {}
+      }
+      setCssFullscreen(true);
+    });
+    document.addEventListener("fullscreenchange", syncFullscreenBtn);
+
     document.getElementById("zoom-in").addEventListener("click", () => {
       zoomLevel = Math.min(2.4, +(zoomLevel + 0.35).toFixed(2));
       applyZoom();
